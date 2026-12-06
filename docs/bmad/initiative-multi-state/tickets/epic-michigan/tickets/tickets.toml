@@ -1,0 +1,29 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Michigan students track their progress"
+description = "Parents can pick Michigan, and a Michigan student's dashboard shows progress toward Segment 2 and the road test, with Michigan's night definition on the trip form."
+verify = "A Michigan test student with 31 hours, 3 at night, shows Segment 2 met and 62% of 50 hours on the dashboard."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-09"]
+invariants = ["INV-1", "INV-2", "INV-5"]
+context = ["docs/bmad/initiative-multi-state/arch-multi-state.md", "docs/bmad/initiative-multi-state/research-state-rules.md", "src/app/(app)/dashboard/page.tsx", "src/app/(app)/trips/new/trip-form.tsx"]
+after = ["epic-state-rules"]
+hitl = false
+risk = "low"
+refine = true
+unknown = "Which Segment 2 reading should the checkpoint use: 30 hours including 2 at night, or 30 daytime plus 2 night?"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Michigan families print the Michigan log"
+description = "A Michigan student's log prints as HTML and PDF in the layout of the official Michigan Supervised Driving Log."
+verify = "A Michigan test student's PDF shows Date, Lesson No., Day Hours, Night Hours, Weather Conditions, Supervisor's Initials and Notes, with subtotals and two sign-offs."
+covers = ["E02-REQ-06", "E02-REQ-07", "E02-REQ-08"]
+invariants = ["INV-1", "INV-2"]
+context = ["docs/bmad/initiative-multi-state/arch-multi-state.md", "docs/bmad/initiative-multi-state/research-state-rules.md", "src/app/(app)/report/page.tsx", "src/app/api/report/pdf/document.tsx"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+unknown = "Should Lesson No. print blank for handwriting, or should trips get an optional lesson field?"

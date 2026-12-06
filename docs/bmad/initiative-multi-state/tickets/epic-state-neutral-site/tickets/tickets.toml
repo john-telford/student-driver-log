@@ -1,0 +1,28 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Public pages serve both states"
+description = "Metadata, the social image, home, about, FAQ, terms, privacy and project docs describe a tracker for Illinois and Michigan, with the FAQ reading each rule set."
+verify = "The home page, FAQ and link preview name Illinois and Michigan, and the FAQ shows each state's hours and official link."
+covers = ["E03-REQ-01", "E03-REQ-02", "E03-REQ-03", "E03-REQ-05"]
+invariants = ["INV-2"]
+context = ["src/app/layout.tsx", "src/app/manifest.ts", "src/app/opengraph-image.tsx", "src/app/(public)/faq/page.tsx"]
+after = ["epic-michigan"]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A state-neutral brand mark"
+description = "The login screen and brand page show the mark John picks in place of the Illinois route marker. John picks the mark before the build."
+verify = "The login page and the brand page show the new mark and no Illinois shield."
+covers = ["E03-REQ-04"]
+invariants = ["INV-1"]
+context = ["src/app/(auth)/login/page.tsx", "src/app/(public)/brand/page.tsx", "design-system/readme.md"]
+after = []
+hitl = true
+risk = "low"
+refine = true
+unknown = "What replaces the Illinois shield: a state-neutral mark, or the student's own state?"

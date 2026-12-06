@@ -1,0 +1,27 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Illinois runs on its rule set"
+description = "Each student gets a state, Illinois moves into the first rule set, and every surface and the report API read it with no visible change."
+verify = "An Illinois student's dashboard, log, PDF and /api/v1/report match the before-change fixtures, and the API now names the state."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6"]
+context = ["docs/bmad/initiative-multi-state/arch-multi-state.md", "src/services/report.ts", "src/db/schema.ts", "src/app/(app)/report/page.tsx", "src/app/api/report/pdf/document.tsx"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Parents choose a student's state"
+description = "A parent picks a state when adding a student and can change it later; the dashboard and log name it."
+verify = "A parent adds a student as Illinois, changes the state, and sees trips kept and the state named on the dashboard and log."
+covers = ["E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11"]
+invariants = ["INV-1", "INV-3", "INV-4"]
+context = ["docs/bmad/initiative-multi-state/arch-multi-state.md", "src/services/accounts.ts", "src/app/(app)/students/new/add-student-form.tsx", "src/app/api/v1/students/route.ts"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

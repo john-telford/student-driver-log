@@ -1,0 +1,27 @@
+[[entry]]
+id = 1
+type = "story"
+title = "iOS shows each student's state rules"
+description = "The iOS report, dashboard and trip preview take the form name, log columns, milestones and state from the server, falling back to today's Illinois screens on an older server."
+verify = "In the simulator a Michigan test student shows two milestones, the Michigan form name and seven log columns; an Illinois student looks unchanged."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05", "E04-REQ-07"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+after = ["epic-michigan", "epic-state-neutral-site"]
+hitl = true
+risk = "medium"
+refine = true
+notes = ["John runs scripts/verify.sh --clean --app on his Mac before merge."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "iOS parents choose a state"
+description = "The add-student screen offers the supported states and sends the choice; the App Store listing draft names both states. John enters the listing in App Store Connect."
+verify = "A parent adds a Michigan student in the simulator and the web shows that student as Michigan."
+covers = ["E04-REQ-06", "E04-REQ-08"]
+invariants = ["INV-3"]
+after = [1]
+hitl = true
+risk = "low"
+refine = true
+notes = ["Waits on iOS PR #1, which adds the add-student screen."]
