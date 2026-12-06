@@ -1,5 +1,5 @@
 import { randomBytes, createHash } from 'crypto';
-import { eq } from 'drizzle-orm';
+import { eq, lt } from 'drizzle-orm';
 import { Resend } from 'resend';
 import { db } from '@/db';
 import { users, passwordResetTokens } from '@/db/schema';
@@ -31,9 +31,11 @@ export async function requestPasswordReset(email: string, origin: string): Promi
   const tokenHash = createHash('sha256').update(raw).digest('hex');
   const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
 
-  // Invalidate any existing tokens for this user
+  // Invalidate any existing tokens for this user, and clear out every expired
+  // token (anyone's) so unused links don't pile up.
   await db.transaction(async (tx) => {
     await tx.delete(passwordResetTokens).where(eq(passwordResetTokens.userId, user.id));
+    await tx.delete(passwordResetTokens).where(lt(passwordResetTokens.expiresAt, new Date().toISOString()));
     await tx.insert(passwordResetTokens).values({ userId: user.id, tokenHash, expiresAt });
   });
 

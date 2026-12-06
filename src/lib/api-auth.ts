@@ -27,12 +27,20 @@ function getApiSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
+// `passwordStamp` (lib/password-stamp) ties the token to the password it was
+// issued under: requireApiUser rejects it once the password changes or the
+// account is deleted. Every sign-in surface passes one.
 export async function issueApiToken(user: {
   id: number;
   userType: UserType;
   parentId: number | null;
+  passwordStamp?: string;
 }): Promise<string> {
-  return new SignJWT({ userType: user.userType, parentId: user.parentId })
+  return new SignJWT({
+    userType: user.userType,
+    parentId: user.parentId,
+    ...(user.passwordStamp ? { pwd: user.passwordStamp } : {}),
+  })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(String(user.id))
     .setIssuedAt()
@@ -55,6 +63,8 @@ export async function requireApiUser(request: Request): Promise<ApiCaller> {
     throw new UnauthorizedError('Missing bearer token');
   }
 
+  let caller: ApiCaller;
+  let stamp: unknown;
   try {
     // Pin the algorithm to HS256 — jose is HMAC-only with a symmetric key
     // anyway, but pinning is the defensive norm.
@@ -67,11 +77,12 @@ export async function requireApiUser(request: Request): Promise<ApiCaller> {
       // flows into ownership queries — reject it as an invalid token.
       throw new UnauthorizedError('Invalid token subject');
     }
-    return {
+    caller = {
       userId,
       userType: payload.userType as UserType,
       parentId: (payload.parentId as number | null) ?? null,
     };
+    stamp = payload.pwd;
   } catch (err) {
     // Re-throw the "secret not set" misconfiguration as-is so it surfaces as a
     // 500, not a 401 — it is an ops problem, not a bad token.
@@ -80,6 +91,19 @@ export async function requireApiUser(request: Request): Promise<ApiCaller> {
     }
     throw new UnauthorizedError('Invalid or expired token');
   }
+
+  // Outside the try on purpose: a database error is a 500, not a 401, so an
+  // outage doesn't sign every iOS user out. A token without a stamp predates
+  // this check and is accepted until it expires (at most 8 hours). Imported
+  // here, not at the top, so modules that only issue or parse tokens don't
+  // open a database client.
+  if (stamp !== undefined) {
+    const { currentPasswordStamp } = await import('@/services/auth');
+    if (stamp !== (await currentPasswordStamp(caller.userId))) {
+      throw new UnauthorizedError('Session ended. Sign in again.');
+    }
+  }
+  return caller;
 }
 
 // Resolve which student's data an API caller is acting on.

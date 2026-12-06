@@ -49,10 +49,11 @@ beforeEach(() => {
   redirect.mockClear();
 });
 
-function form(password: string): FormData {
+function form(password: string, confirmPassword = password): FormData {
   const f = new FormData();
   f.set('token', RAW_TOKEN);
   f.set('password', password);
+  f.set('confirmPassword', confirmPassword);
   return f;
 }
 
@@ -90,6 +91,13 @@ describe('resetPasswordAction password rule', () => {
     const noPassword = new FormData();
     noPassword.set('token', RAW_TOKEN);
     expect(await resetPasswordAction(undefined, noPassword)).toEqual(message);
+    expect(await state()).toEqual({ hash: 'old-hash', used: null });
+  });
+
+  it('rejects a confirmation that does not match and leaves the password alone', async () => {
+    expect(await resetPasswordAction(undefined, form('gravel-lantern-42', 'gravel-lantern-24'))).toEqual({
+      error: "Passwords don't match.",
+    });
     expect(await state()).toEqual({ hash: 'old-hash', used: null });
   });
 

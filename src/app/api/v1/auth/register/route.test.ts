@@ -28,7 +28,7 @@ function post(body: unknown, ip = `10.0.0.${++ipCounter}`): Request {
 describe('POST /api/v1/auth/register', () => {
   it('creates a parent and returns a parent token with 201', async () => {
     vi.mocked(registerParent).mockResolvedValue({
-      id: 9, name: 'Pat', email: 'pat@example.com', userType: 'parent', parentId: null,
+      id: 9, name: 'Pat', email: 'pat@example.com', userType: 'parent', parentId: null, passwordStamp: 'stamp-9',
     });
     const res = await POST(post({ name: 'Pat', email: 'pat@example.com', password: 'granite-orbit-47' }));
     expect(res.status).toBe(201);
@@ -37,6 +37,7 @@ describe('POST /api/v1/auth/register', () => {
     const { payload } = await jwtVerify(token, new TextEncoder().encode(process.env.API_JWT_SECRET));
     expect(payload.sub).toBe('9');
     expect(payload.userType).toBe('parent');
+    expect(payload.pwd).toBe('stamp-9');
   });
 
   it('returns 400 with the fields on invalid input', async () => {

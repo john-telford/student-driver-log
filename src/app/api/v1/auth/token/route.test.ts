@@ -41,6 +41,7 @@ describe('POST /api/v1/auth/token', () => {
       email: 'jimmy@example.com',
       userType: 'student',
       parentId: 7,
+      passwordStamp: 'stamp-42',
     });
 
     const res = await POST(post({ email: 'jimmy@example.com', password: 'ok' }));
@@ -56,6 +57,7 @@ describe('POST /api/v1/auth/token', () => {
     expect(payload.sub).toBe('42');
     expect(payload.userType).toBe('student');
     expect(payload.parentId).toBe(7);
+    expect(payload.pwd).toBe('stamp-42');
     expect(payload.exp).toBeTypeOf('number');
   });
 
@@ -91,7 +93,7 @@ describe('POST /api/v1/auth/token', () => {
 
 // The limiter's store is module-level, so each test signs in from its own IP.
 describe('POST /api/v1/auth/token rate limiting', () => {
-  const USER = { id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', parentId: 7 } as const;
+  const USER = { id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', parentId: 7, passwordStamp: 'stamp-42' } as const;
   const bad = (ip: string, email = 'x@y.z') => POST(post({ email, password: 'bad' }, undefined, ip));
   const good = (ip: string) => POST(post({ email: 'x@y.z', password: 'ok' }, undefined, ip));
 
@@ -235,7 +237,7 @@ describe('POST /api/v1/auth/token security events', () => {
     const events = captureEvents();
     vi.mocked(verifyCredentials).mockResolvedValue(null);
     await POST(post({ email: 'jimmy@example.com', password: 'bad' }, undefined, '192.0.2.12'));
-    vi.mocked(verifyCredentials).mockResolvedValue({ id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', parentId: 7 });
+    vi.mocked(verifyCredentials).mockResolvedValue({ id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', parentId: 7, passwordStamp: 'stamp-42' });
     expect((await POST(post({ email: 'jimmy@example.com', password: 'ok' }, undefined, '192.0.2.12'))).status).toBe(200);
 
     const [failed, succeeded] = events();

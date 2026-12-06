@@ -1,7 +1,10 @@
 // CORS policy for the `/api/v1` surface. Native clients (Swift/RN) don't enforce
 // CORS, but we lock it down anyway for a future web/PWA client and to keep the
 // browser attack surface explicit (architecture §7). Allow-list only — a
-// specific origin is echoed back, never `*` paired with credentials (NFR6).
+// specific origin is echoed back, never `*` (NFR6). No
+// Access-Control-Allow-Credentials: the API authenticates only by Bearer token
+// and never reads cookies, so the browser has no reason to send the session
+// cookie with a cross-origin call.
 
 const ALLOWED_METHODS = 'GET, POST, PATCH, DELETE, OPTIONS';
 const ALLOWED_HEADERS = 'Authorization, Content-Type';
@@ -24,7 +27,6 @@ export function corsHeaders(origin: string | null): Record<string, string> {
   };
   if (origin && allowedOrigins().includes(origin)) {
     headers['Access-Control-Allow-Origin'] = origin;
-    headers['Access-Control-Allow-Credentials'] = 'true';
   }
   return headers;
 }

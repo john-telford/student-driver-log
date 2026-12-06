@@ -9,8 +9,9 @@ import { securityEvent, type SecurityEventName } from '@/lib/security-event';
 
 // Map a thrown typed service/auth error to an HTTP JSON response for the
 // `/api/v1` surface. Body shape: { error: { code, message, fields? } }
-// (architecture §6). Unknown errors are re-thrown so they surface as a 500
-// rather than being masked as a client error.
+// (architecture §6). Unknown errors become a 500 `internal_error` with a fixed
+// message, logged on the server, so the caller still gets a JSON body and the
+// CORS headers its route adds; nothing about the failure leaks to the client.
 //
 // Pass the request so 401/403/404s are logged as security events: a run of
 // them from one IP is token forgery or someone walking trip ids that aren't
@@ -47,7 +48,11 @@ export function errorResponse(err: unknown, request?: Request): Response {
       { status: 404 }
     );
   }
-  throw err;
+  console.error('Unhandled API error', err);
+  return Response.json(
+    { error: { code: 'internal_error', message: 'Something went wrong. Try again.' } },
+    { status: 500 }
+  );
 }
 
 function logDenied(err: unknown, request: Request): void {
