@@ -215,14 +215,14 @@ student branch (shown above).
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md#story-22-download-the-official-pdf-log-from-a-native-client] — BDD ACs.
-- [Source: _bmad-output/planning-artifacts/architecture.md §6] — `GET /api/v1/report/pdf` endpoint table entry: "reuse existing... adapt to accept Bearer auth + explicit studentId."
-- [Source: _bmad-output/planning-artifacts/architecture.md §6, row 8] — "The existing PDF route returns `400` when a parent has no student selected; under the API it instead reads the explicit/resolved `studentId`" — confirms the v1 route never hits that 400 path (a student caller always has a `studentId` — itself).
-- [Source: _bmad-output/planning-artifacts/architecture.md §10] — migration step 4 ("Adapt the PDF route for Bearer auth + explicit studentId").
+- [Source: docs/bmad/planning-artifacts/epics.md#story-22-download-the-official-pdf-log-from-a-native-client] — BDD ACs.
+- [Source: docs/bmad/planning-artifacts/architecture.md §6] — `GET /api/v1/report/pdf` endpoint table entry: "reuse existing... adapt to accept Bearer auth + explicit studentId."
+- [Source: docs/bmad/planning-artifacts/architecture.md §6, row 8] — "The existing PDF route returns `400` when a parent has no student selected; under the API it instead reads the explicit/resolved `studentId`" — confirms the v1 route never hits that 400 path (a student caller always has a `studentId` — itself).
+- [Source: docs/bmad/planning-artifacts/architecture.md §10] — migration step 4 ("Adapt the PDF route for Bearer auth + explicit studentId").
 - [Source: src/app/api/report/pdf/route.tsx] — current web route, full extraction source (reproduced above).
 - [Source: src/app/api/report/pdf/document.tsx] — `ReportDocument` component, unchanged.
 - [Source: src/app/api/v1/report/route.ts] — 2.1's thin-handler pattern, copied here.
-- [Source: _bmad-output/implementation-artifacts/2-1-retrieve-report-totals-from-a-native-client.md] — most recent story; established the `/api/v1/report/*` route-test mocking conventions this story reuses verbatim.
+- [Source: docs/bmad/implementation-artifacts/2-1-retrieve-report-totals-from-a-native-client.md] — most recent story; established the `/api/v1/report/*` route-test mocking conventions this story reuses verbatim.
 
 ## Dev Agent Record
 

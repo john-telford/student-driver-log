@@ -5,3 +5,16 @@
 #
 # [agents.bmad-agent-pm]
 # description = "Prefers short, bulleted PRDs over narrative drafts."
+
+# Planning and implementation artifacts live under docs/bmad/ (moved out of the
+# repo root, matching the iOS repo). Pinned here so a reinstall keeps the paths.
+[core]
+output_folder = "{project-root}/docs/bmad"
+
+[modules.bmm]
+planning_artifacts = "{project-root}/docs/bmad/planning-artifacts"
+implementation_artifacts = "{project-root}/docs/bmad/implementation-artifacts"
+
+[modules.gds]
+planning_artifacts = "{project-root}/docs/bmad/planning-artifacts"
+implementation_artifacts = "{project-root}/docs/bmad/implementation-artifacts"

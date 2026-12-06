@@ -12,19 +12,19 @@
 
 [core]
 document_output_language = "English"
-output_folder = "{project-root}/_bmad-output"
+output_folder = "{project-root}/docs/bmad"
 
 [modules.bmm]
 project_name = "student-driver-log"
-planning_artifacts = "{project-root}/_bmad-output/planning-artifacts"
-implementation_artifacts = "{project-root}/_bmad-output/implementation-artifacts"
+planning_artifacts = "{project-root}/docs/bmad/planning-artifacts"
+implementation_artifacts = "{project-root}/docs/bmad/implementation-artifacts"
 project_knowledge = "{project-root}/docs"
 
 [modules.gds]
 project_name = "student-driver-log"
 game_dev_experience = "intermediate"
-planning_artifacts = "{project-root}/_bmad-output/planning-artifacts"
-implementation_artifacts = "{project-root}/_bmad-output/implementation-artifacts"
+planning_artifacts = "{project-root}/docs/bmad/planning-artifacts"
+implementation_artifacts = "{project-root}/docs/bmad/implementation-artifacts"
 project_knowledge = "{project-root}/docs"
 primary_platform = ["unity", "unreal", "godot", "other"]
 

@@ -161,14 +161,14 @@ to render without hardcoding IL's 3000/600 minute rule itself.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md#story-21-retrieve-report-totals-from-a-native-client] — BDD ACs.
-- [Source: _bmad-output/planning-artifacts/architecture.md §6] — `GET /api/v1/report` endpoint table entry, thin-handler pattern.
-- [Source: _bmad-output/planning-artifacts/architecture.md §10] — migration step 3 ("Add `/api/v1/trips` + `/api/v1/report` handlers over the services").
+- [Source: docs/bmad/planning-artifacts/epics.md#story-21-retrieve-report-totals-from-a-native-client] — BDD ACs.
+- [Source: docs/bmad/planning-artifacts/architecture.md §6] — `GET /api/v1/report` endpoint table entry, thin-handler pattern.
+- [Source: docs/bmad/planning-artifacts/architecture.md §10] — migration step 3 ("Add `/api/v1/trips` + `/api/v1/report` handlers over the services").
 - [Source: src/app/(app)/dashboard/page.tsx] — current inline totals/progress computation being extracted.
 - [Source: src/app/(app)/report/page.tsx] — confirmed unrelated per-row running-totals table; out of scope.
 - [Source: src/app/api/v1/trips/route.ts] — thin-handler pattern this story's route copies.
 - [Source: src/lib/api-auth.ts, src/lib/api-error.ts, src/lib/cors.ts] — shared `/api/v1` infrastructure from Epic 1, reused verbatim.
-- [Source: _bmad-output/implementation-artifacts/1-5-delete-a-trip-from-a-native-client.md] — most recent story; established reuse/testing conventions and the shared-layer review findings already fixed (algorithm pinning, case-insensitive Bearer, `Cache-Control: no-store` on tokens) that this story inherits for free since it adds no new auth code.
+- [Source: docs/bmad/implementation-artifacts/1-5-delete-a-trip-from-a-native-client.md] — most recent story; established reuse/testing conventions and the shared-layer review findings already fixed (algorithm pinning, case-insensitive Bearer, `Cache-Control: no-store` on tokens) that this story inherits for free since it adds no new auth code.
 
 ## Dev Agent Record
 

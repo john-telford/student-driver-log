@@ -59,7 +59,7 @@ Order: resolve studentId (cookie/self) → **ownership check** (select by id+stu
 - [Source: src/app/(app)/trips/actions.ts] — exact current ownership-check + validation + update order.
 - [Source: src/services/trips.ts] — `validateTrip`/`TripInput`/`ValidationError` from story 1.3, reused here.
 - [Source: node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md] — async `params` convention for dynamic route handlers.
-- [Source: _bmad-output/planning-artifacts/epics.md#story-14-edit-a-trip-from-a-native-client] — BDD ACs.
+- [Source: docs/bmad/planning-artifacts/epics.md#story-14-edit-a-trip-from-a-native-client] — BDD ACs.
 
 ## Dev Agent Record
 

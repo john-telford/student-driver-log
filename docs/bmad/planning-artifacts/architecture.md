@@ -4,7 +4,7 @@ inputDocuments:
   - docs/api-contracts.md
   - docs/data-models.md
   - docs/architecture.md
-  - _bmad-output/project-context.md
+  - docs/bmad/project-context.md
   - SPEC.md (referenced)
   - src/auth.ts (source)
 workflowType: 'architecture'
