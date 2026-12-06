@@ -9,9 +9,7 @@ on:
 
 jobs:
   ci:
-    # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.59 can't
-    # install browsers on. Move back once Playwright supports it.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4

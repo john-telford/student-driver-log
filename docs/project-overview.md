@@ -76,7 +76,7 @@ Personal project — John Telford tracking hours for his son Jimmy.
 | Toasts | Sonner | ^2.0.7 | |
 | PDF | @react-pdf/renderer | ^4.4.1 | Server-side, API route |
 | Testing (unit) | Vitest | ^4.1.4 | Not yet configured |
-| Testing (e2e) | Playwright | ^1.59.1 | Not yet configured |
+| Testing (e2e) | Playwright | ^1.65.2 | Not yet configured |
 | Linting | ESLint + eslint-config-next | 16.2.3 | |
 | CI | GitHub Actions | — | Not yet configured |
 | Hosting | Vercel | — | `.vercel/project.json` linked |

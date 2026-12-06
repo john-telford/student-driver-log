@@ -31,7 +31,7 @@ Illinois learner's permit hour tracker. Parents register, create student account
 | UI | shadcn/ui on Tailwind CSS | v4 |
 | PDF | @react-pdf/renderer | ^4.4.1 |
 | Unit tests | Vitest | ^4.1.4 |
-| E2E tests | Playwright | ^1.59.1 |
+| E2E tests | Playwright | ^1.65.2 |
 | Hosting | Vercel | — |
 | esbuild | Pinned devDep | ^0.28.0 |
 
