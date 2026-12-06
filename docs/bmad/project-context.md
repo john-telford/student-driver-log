@@ -21,7 +21,7 @@ Illinois learner's permit hour tracker. Parents register, create student account
 
 | Layer | Technology | Version |
 |---|---|---|
-| Framework | Next.js App Router | 16.4.3 |
+| Framework | Next.js App Router | 16.5.0 |
 | Runtime | React | 19.2.4 |
 | Language | TypeScript (strict) | ^5 |
 | Database (local) | libSQL / SQLite file | @libsql/client ^0.17.2 |
@@ -31,7 +31,7 @@ Illinois learner's permit hour tracker. Parents register, create student account
 | UI | shadcn/ui on Tailwind CSS | v4 |
 | PDF | @react-pdf/renderer | ^4.4.1 |
 | Unit tests | Vitest | ^4.1.4 |
-| E2E tests | Playwright | ^1.59.1 |
+| E2E tests | Playwright | ^1.65.2 |
 | Hosting | Vercel | — |
 | esbuild | Pinned devDep | ^0.28.0 |
 
