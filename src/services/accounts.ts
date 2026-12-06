@@ -3,6 +3,7 @@ import { and, eq, inArray, or } from 'drizzle-orm';
 import { db } from '@/db';
 import { passwordResetTokens, trips, users, type UserType } from '@/db/schema';
 import { validatePassword } from '@/lib/password';
+import { passwordStamp } from '@/lib/password-stamp';
 import { NotFoundError, ValidationError } from './errors';
 
 // Account lifecycle shared by the web (Server Actions) and the native client
@@ -22,6 +23,8 @@ export type CreatedAccount = {
   email: string;
   userType: UserType;
   parentId: number | null;
+  // Fingerprint of the new password hash, for the API token (lib/password-stamp).
+  passwordStamp: string;
 };
 
 export type StudentSummary = { id: number; name: string; email: string };
@@ -65,7 +68,7 @@ export async function registerParent(input: AccountInput): Promise<CreatedAccoun
       userType: users.userType,
       parentId: users.parentId,
     });
-  return created;
+  return { ...created, passwordStamp: passwordStamp(passwordHash) };
 }
 
 // A parent adds a student account. The caller has already checked that

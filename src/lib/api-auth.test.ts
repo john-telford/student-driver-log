@@ -2,9 +2,11 @@ import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { SignJWT } from 'jose';
 
 vi.mock('@/services/accounts', () => ({ assertParentOwnsStudent: vi.fn() }));
+vi.mock('@/services/auth', () => ({ currentPasswordStamp: vi.fn() }));
 
 import { issueApiToken, requireApiUser, resolveApiStudentId } from './api-auth';
 import { assertParentOwnsStudent } from '@/services/accounts';
+import { currentPasswordStamp } from '@/services/auth';
 import { NotFoundError, UnauthorizedError, ValidationError } from '@/services/errors';
 
 const SECRET = 'test-secret-value-at-least-32-characters-long!!';
@@ -151,5 +153,50 @@ describe('resolveApiStudentId', () => {
   it("passes the ownership 404 through for another family's student", async () => {
     vi.mocked(assertParentOwnsStudent).mockRejectedValue(new NotFoundError('Student not found.'));
     await expect(resolveApiStudentId(parent, req('?studentId=99'))).rejects.toBeInstanceOf(NotFoundError);
+  });
+});
+
+describe('requireApiUser password stamp', () => {
+  const user = { id: 42, userType: 'student' as const, parentId: 7, passwordStamp: 'stamp-42' };
+
+  beforeEach(() => {
+    vi.mocked(currentPasswordStamp).mockReset();
+  });
+
+  it('accepts a token whose password is unchanged', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-42');
+    const token = await issueApiToken(user);
+    expect((await requireApiUser(req(`Bearer ${token}`))).userId).toBe(42);
+    expect(currentPasswordStamp).toHaveBeenCalledWith(42);
+  });
+
+  it('rejects a token issued before a password reset', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-after-reset');
+    const token = await issueApiToken(user);
+    await expect(requireApiUser(req(`Bearer ${token}`))).rejects.toBeInstanceOf(UnauthorizedError);
+  });
+
+  it('rejects a token for a deleted account', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue(null);
+    const token = await issueApiToken(user);
+    await expect(requireApiUser(req(`Bearer ${token}`))).rejects.toBeInstanceOf(UnauthorizedError);
+  });
+
+  it('lets a database error through as a 500, not a 401', async () => {
+    vi.mocked(currentPasswordStamp).mockRejectedValue(new Error('db down'));
+    const token = await issueApiToken(user);
+    await expect(requireApiUser(req(`Bearer ${token}`))).rejects.toThrow('db down');
+  });
+
+  it('accepts a token from before the check while the account exists', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-after-reset');
+    const token = await issueApiToken({ ...user, passwordStamp: undefined });
+    expect((await requireApiUser(req(`Bearer ${token}`))).userId).toBe(42);
+  });
+
+  it('rejects a token from before the check once the account is deleted', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue(null);
+    const token = await issueApiToken({ ...user, passwordStamp: undefined });
+    await expect(requireApiUser(req(`Bearer ${token}`))).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });

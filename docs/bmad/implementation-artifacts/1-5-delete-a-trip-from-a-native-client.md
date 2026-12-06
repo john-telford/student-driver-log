@@ -61,7 +61,7 @@ No existence/ownership check beforehand — a non-owned id just deletes 0 rows, 
 - [Source: src/app/(app)/trips/actions.ts] — current `deleteTripAction` (silent no-op behavior to preserve).
 - [Source: src/services/trips.ts] — `updateTrip`'s ownership-check pattern, reused for `deleteTrip`.
 - [Source: src/app/api/v1/trips/[id]/route.ts] — existing `PATCH`/`parseTripId` from story 1.4, extended here.
-- [Source: _bmad-output/planning-artifacts/epics.md#story-15-delete-a-trip-from-a-native-client] — BDD ACs.
+- [Source: docs/bmad/planning-artifacts/epics.md#story-15-delete-a-trip-from-a-native-client] — BDD ACs.
 
 ## Dev Agent Record
 

@@ -1,0 +1,4 @@
+## Deferred from: code review of stories 1.3–1.5 (2026-08-09)
+
+- **Inconsistent API error contract**: `POST /api/v1/auth/token` hand-rolls `{ error: { code, message } }` with codes `invalid_request`/`invalid_credentials`, while every other `/api/v1` route uses `validation_error`/`unauthorized` via `src/lib/api-error.ts`. Clients can't handle errors uniformly. Left as is because the shipped iOS client already reads these codes. Fix: route the token endpoint through a shared error shape (keep a distinct 401 code if desired) together with a client update.
+- **`tripDate` future-check timezone edge** (`src/services/trips.ts`): `new Date("YYYY-MM-DD")` parses as UTC midnight and is compared against a now-instant, so "today" can be falsely rejected as future for UTC-ahead clients. Near-zero impact for an Illinois-only app, and changing the shared validation risks web parity (NFR3). Fix (if ever multi-tz): compare date-only values in a fixed timezone.

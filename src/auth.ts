@@ -1,6 +1,7 @@
 import NextAuth, { CredentialsSignin, type DefaultSession, type User } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
-import { verifyCredentials } from '@/services/auth';
+import type { JWT } from 'next-auth/jwt';
+import { currentPasswordStamp, verifyCredentials } from '@/services/auth';
 import { clientIp, consumeAttempt, refundAttempt, signInKey } from '@/lib/rate-limit';
 import { securityEvent } from '@/lib/security-event';
 
@@ -17,6 +18,7 @@ declare module 'next-auth' {
   interface User {
     userType: string;
     parentId: number | null;
+    passwordStamp?: string;
   }
 }
 
@@ -62,7 +64,30 @@ export async function authorizeCredentials(
     email: user.email,
     userType: user.userType,
     parentId: user.parentId,
+    passwordStamp: user.passwordStamp,
   };
+}
+
+// Runs on every request that reads the session. A session is tied to the
+// password it signed in with (lib/password-stamp): once the password is reset
+// or the account is deleted, the stamp no longer matches and the session ends
+// (returning null clears the cookie). Sessions from before this check carry no
+// stamp; they adopt the current one, so a later reset ends them too.
+export async function sessionJwt({ token, user }: { token: JWT; user?: User }): Promise<JWT | null> {
+  if (user) {
+    token.id = user.id;
+    token.userType = user.userType;
+    token.parentId = user.parentId;
+    token.pwd = user.passwordStamp;
+    return token;
+  }
+  const current = await currentPasswordStamp(Number(token.id));
+  if (current === null) return null;
+  if (token.pwd === undefined) {
+    token.pwd = current;
+    return token;
+  }
+  return token.pwd === current ? token : null;
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -76,14 +101,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    jwt({ token, user }) {
-      if (user) {
-        token.id = user.id;
-        token.userType = user.userType;
-        token.parentId = user.parentId;
-      }
-      return token;
-    },
+    jwt: sessionJwt,
     session({ session, token }) {
       return {
         ...session,

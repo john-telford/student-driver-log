@@ -8,8 +8,11 @@ const whereMock = vi.fn(() => ({ limit: limitMock }));
 const fromMock = vi.fn(() => ({ where: whereMock }));
 const selectMock = vi.fn<(columns: Record<string, unknown>) => unknown>(() => ({ from: fromMock }));
 vi.mock('@/db', () => ({ db: { select: (cols: Record<string, unknown>) => selectMock(cols) } }));
+// The token's account-exists check (lib/api-auth) has its own tests.
+vi.mock('@/services/auth', () => ({ currentPasswordStamp: vi.fn() }));
 
 import { issueApiToken } from '@/lib/api-auth';
+import { currentPasswordStamp } from '@/services/auth';
 import { GET, OPTIONS } from './route';
 
 const ALLOWED = 'http://localhost:3000';
@@ -22,6 +25,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(currentPasswordStamp).mockResolvedValue('stamp');
 });
 
 function get(token?: string, origin?: string): Request {

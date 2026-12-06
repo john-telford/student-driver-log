@@ -46,6 +46,7 @@ Do not build v1.0 or v1.5 features unless explicitly asked.
 
 ## Context files
 - `SPEC.md` — requirements and data model
+- `docs/` — project docs; `docs/bmad/` — BMAD planning and implementation artifacts
 - GitHub issues — active work (use `gh issue list` to read)
 
 ## Working style
@@ -62,4 +63,10 @@ commit with a conventional message, push, open a PR that closes the issue.
 - This project uses Next.js 16. APIs and conventions have changed from 13/14/15. Do not write code from memory for Next.js.
 - Before writing any route handler, page, layout, server action, or middleware, check `node_modules/next/dist/docs/` for the current pattern.
 - Known breakages from prior versions: `params` and `searchParams` are now async (must be awaited), caching defaults changed, some `next/headers` APIs changed.
-- See AGENTS.md for the upstream warning.
+- Upstream warning (shipped by Next.js as AGENTS.md, kept here so the repo root stays clean):
+
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->

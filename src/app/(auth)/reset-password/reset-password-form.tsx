@@ -30,6 +30,24 @@ export default function ResetPasswordForm({ token }: { token: string }) {
         <p className="text-white/40 text-[10px] mt-1">At least 8 characters. Not a common password, and not your name or email.</p>
       </div>
 
+      <div>
+        <label
+          htmlFor="confirmPassword"
+          className="block text-[11px] font-bold text-white/80 uppercase tracking-widest mb-1"
+        >
+          Confirm New Password
+        </label>
+        <input
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          required
+          minLength={8}
+          autoComplete="new-password"
+          className="w-full rounded border border-white/30 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/35 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+        />
+      </div>
+
       {state?.error && (
         <div className="space-y-2">
           <p className="text-[12px] font-semibold text-accent">{state.error}</p>

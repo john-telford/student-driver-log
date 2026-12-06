@@ -155,11 +155,11 @@ story** — listed so you don't accidentally pull trip logic into the auth found
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md#5-authentication] — Bearer token, jose HS256, `API_JWT_SECRET`, claims, 8h lifetime.
-- [Source: _bmad-output/planning-artifacts/architecture.md#4-service-layer] — service contract; `verifyCredentials` extraction.
-- [Source: _bmad-output/planning-artifacts/architecture.md#7-cors] — allow-list, Authorization header, no wildcard-with-credentials.
-- [Source: _bmad-output/planning-artifacts/architecture.md#10-migration-sequence--verification] — sequence (extract services → issuance + requireApiUser → CORS), verification strategy.
-- [Source: _bmad-output/planning-artifacts/epics.md#story-11-authenticate-from-a-native-client] — user story + BDD acceptance criteria.
+- [Source: docs/bmad/planning-artifacts/architecture.md#5-authentication] — Bearer token, jose HS256, `API_JWT_SECRET`, claims, 8h lifetime.
+- [Source: docs/bmad/planning-artifacts/architecture.md#4-service-layer] — service contract; `verifyCredentials` extraction.
+- [Source: docs/bmad/planning-artifacts/architecture.md#7-cors] — allow-list, Authorization header, no wildcard-with-credentials.
+- [Source: docs/bmad/planning-artifacts/architecture.md#10-migration-sequence--verification] — sequence (extract services → issuance + requireApiUser → CORS), verification strategy.
+- [Source: docs/bmad/planning-artifacts/epics.md#story-11-authenticate-from-a-native-client] — user story + BDD acceptance criteria.
 - [Source: docs/api-contracts.md] — existing endpoint/action inventory and validation rules.
 - [Source: src/auth.ts] — current `authorize()` and callbacks (identity shape to mirror).
 - [Source: middleware.ts] — matcher to amend for `/api/v1` exclusion.

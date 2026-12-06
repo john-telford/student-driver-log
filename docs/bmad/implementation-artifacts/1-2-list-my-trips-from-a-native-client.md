@@ -50,9 +50,9 @@ stories 1.3–1.5 reuse.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md#4-service-layer] — service contract, ownership in the service.
-- [Source: _bmad-output/planning-artifacts/architecture.md#6-rest-api---apiv1] — endpoint table, error→status mapping, JSON responses.
-- [Source: _bmad-output/planning-artifacts/epics.md#story-12-list-my-trips-from-a-native-client] — user story + BDD ACs.
+- [Source: docs/bmad/planning-artifacts/architecture.md#4-service-layer] — service contract, ownership in the service.
+- [Source: docs/bmad/planning-artifacts/architecture.md#6-rest-api---apiv1] — endpoint table, error→status mapping, JSON responses.
+- [Source: docs/bmad/planning-artifacts/epics.md#story-12-list-my-trips-from-a-native-client] — user story + BDD ACs.
 - [Source: src/app/(app)/trips/page.tsx] — current read query + ordering to preserve.
 - [Source: src/lib/api-auth.ts] — `requireApiUser`, `ApiCaller` (from story 1.1).
 

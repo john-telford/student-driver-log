@@ -65,8 +65,8 @@ The web **clamps** minutes; story AC2 requires the API to **reject** out-of-rang
 ### References
 
 - [Source: src/app/(app)/trips/new/actions.ts] — exact current validation + messages + insert.
-- [Source: _bmad-output/planning-artifacts/architecture.md#4-service-layer] — validation rules to preserve, service contract.
-- [Source: _bmad-output/planning-artifacts/epics.md#story-13-create-a-trip-from-a-native-client] — BDD ACs.
+- [Source: docs/bmad/planning-artifacts/architecture.md#4-service-layer] — validation rules to preserve, service contract.
+- [Source: docs/bmad/planning-artifacts/epics.md#story-13-create-a-trip-from-a-native-client] — BDD ACs.
 - [Source: docs/api-contracts.md] — field table + "0–600; clamped" web note.
 
 ## Dev Agent Record

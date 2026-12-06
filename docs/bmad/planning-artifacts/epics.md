@@ -1,8 +1,8 @@
 ---
 stepsCompleted: [1, 2, 3]
 inputDocuments:
-  - _bmad-output/planning-artifacts/architecture.md
-  - _bmad-output/project-context.md
+  - docs/bmad/planning-artifacts/architecture.md
+  - docs/bmad/project-context.md
   - docs/api-contracts.md
   - docs/data-models.md
 scope: 'iOS app enablement — core logging release'

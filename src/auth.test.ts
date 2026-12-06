@@ -9,12 +9,12 @@ vi.hoisted(() => {
 });
 
 // Only the limiter wiring is under test; the bcrypt/DB check has its own tests.
-vi.mock('@/services/auth', () => ({ verifyCredentials: vi.fn() }));
+vi.mock('@/services/auth', () => ({ verifyCredentials: vi.fn(), currentPasswordStamp: vi.fn() }));
 
-import { verifyCredentials } from '@/services/auth';
-import { authorizeCredentials, handlers, RateLimitedSignin } from './auth';
+import { currentPasswordStamp, verifyCredentials } from '@/services/auth';
+import { authorizeCredentials, handlers, RateLimitedSignin, sessionJwt } from './auth';
 
-const USER = { id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', parentId: 7 } as const;
+const USER = { id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', parentId: 7, passwordStamp: 'stamp-42' } as const;
 const CREDS = { email: 'jimmy@example.com', password: 'whatever-it-is' };
 
 // The limiter's store is module-level, so each test signs in from its own IP.
@@ -56,6 +56,7 @@ describe('authorizeCredentials', () => {
       email: 'jimmy@example.com',
       userType: 'student',
       parentId: 7,
+      passwordStamp: 'stamp-42',
     });
   });
 
@@ -206,5 +207,39 @@ describe('Auth.js credentials callback', () => {
     expect(verifyCredentials).toHaveBeenCalledTimes(5);
     expect(await postCallback('192.0.2.10')).toContain('code=rate_limited');
     expect(verifyCredentials).toHaveBeenCalledTimes(5);
+  });
+});
+
+describe('sessionJwt', () => {
+  const signedIn = { id: '42', userType: 'student', parentId: 7, pwd: 'stamp-42' };
+
+  it('stamps a new session with the password it signed in with', async () => {
+    const token = await sessionJwt({
+      token: {},
+      user: { id: '42', userType: 'student', parentId: 7, passwordStamp: 'stamp-42' },
+    });
+    expect(token).toMatchObject(signedIn);
+    expect(currentPasswordStamp).not.toHaveBeenCalled();
+  });
+
+  it('keeps a session whose password is unchanged', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-42');
+    expect(await sessionJwt({ token: { ...signedIn } })).toMatchObject(signedIn);
+    expect(currentPasswordStamp).toHaveBeenCalledWith(42);
+  });
+
+  it('ends the session once the password has been reset', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-after-reset');
+    expect(await sessionJwt({ token: { ...signedIn } })).toBeNull();
+  });
+
+  it('ends the session once the account is deleted', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue(null);
+    expect(await sessionJwt({ token: { ...signedIn } })).toBeNull();
+  });
+
+  it('stamps a session from before the check, so a later reset ends it', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-42');
+    expect(await sessionJwt({ token: { ...signedIn, pwd: undefined } })).toMatchObject(signedIn);
   });
 });

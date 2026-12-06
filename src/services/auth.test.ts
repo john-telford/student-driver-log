@@ -13,7 +13,8 @@ vi.mock('bcryptjs', () => ({
 }));
 
 import bcrypt from 'bcryptjs';
-import { verifyCredentials } from './auth';
+import { passwordStamp } from '@/lib/password-stamp';
+import { currentPasswordStamp, verifyCredentials } from './auth';
 
 const row = {
   id: 42,
@@ -45,6 +46,7 @@ describe('verifyCredentials', () => {
       email: 'jimmy@example.com',
       userType: 'student',
       parentId: 7,
+      passwordStamp: passwordStamp('$2a$12$hash'),
     });
   });
 
@@ -69,12 +71,32 @@ describe('verifyCredentials', () => {
     });
 
     expect(user).toBeNull();
-    expect(bcrypt.compare).not.toHaveBeenCalled();
+    // Still one bcrypt check, against a fixed hash, so timing doesn't reveal
+    // whether the email has an account.
+    expect(bcrypt.compare).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(bcrypt.compare).mock.calls[0][1]).toMatch(/^\$2[ab]\$12\$/);
   });
 
   it('returns null and skips the DB on empty input', async () => {
     const user = await verifyCredentials({ email: '', password: '' });
     expect(user).toBeNull();
+    expect(whereMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('currentPasswordStamp', () => {
+  it("returns the stamp of the user's current password hash", async () => {
+    whereMock.mockResolvedValue([{ passwordHash: '$2a$12$hash' }]);
+    expect(await currentPasswordStamp(42)).toBe(passwordStamp('$2a$12$hash'));
+  });
+
+  it('returns null when the account no longer exists', async () => {
+    whereMock.mockResolvedValue([]);
+    expect(await currentPasswordStamp(42)).toBeNull();
+  });
+
+  it('returns null for a non-integer id without querying', async () => {
+    expect(await currentPasswordStamp(NaN)).toBeNull();
     expect(whereMock).not.toHaveBeenCalled();
   });
 });

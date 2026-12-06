@@ -17,6 +17,7 @@ export async function resetPasswordAction(
 ): Promise<ResetPasswordState> {
   const raw = formData.get('token') as string | null;
   const password = (formData.get('password') as string | null) ?? '';
+  const confirmPassword = (formData.get('confirmPassword') as string | null) ?? '';
 
   if (!raw) return { error: 'Invalid reset link.' };
 
@@ -46,6 +47,8 @@ export async function resetPasswordAction(
     .where(eq(users.id, tokenRow.userId));
   const passwordError = validatePassword(password, user ?? {});
   if (passwordError) return { error: passwordError };
+  // A typo here would lock the user out of the account they're recovering.
+  if (confirmPassword !== password) return { error: "Passwords don't match." };
 
   const passwordHash = await bcrypt.hash(password, 12);
 
