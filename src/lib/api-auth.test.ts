@@ -188,9 +188,15 @@ describe('requireApiUser password stamp', () => {
     await expect(requireApiUser(req(`Bearer ${token}`))).rejects.toThrow('db down');
   });
 
-  it('accepts a token from before the check without a lookup', async () => {
+  it('accepts a token from before the check while the account exists', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue('stamp-after-reset');
     const token = await issueApiToken({ ...user, passwordStamp: undefined });
     expect((await requireApiUser(req(`Bearer ${token}`))).userId).toBe(42);
-    expect(currentPasswordStamp).not.toHaveBeenCalled();
+  });
+
+  it('rejects a token from before the check once the account is deleted', async () => {
+    vi.mocked(currentPasswordStamp).mockResolvedValue(null);
+    const token = await issueApiToken({ ...user, passwordStamp: undefined });
+    await expect(requireApiUser(req(`Bearer ${token}`))).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });

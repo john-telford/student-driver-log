@@ -93,15 +93,15 @@ export async function requireApiUser(request: Request): Promise<ApiCaller> {
   }
 
   // Outside the try on purpose: a database error is a 500, not a 401, so an
-  // outage doesn't sign every iOS user out. A token without a stamp predates
-  // this check and is accepted until it expires (at most 8 hours). Imported
-  // here, not at the top, so modules that only issue or parse tokens don't
-  // open a database client.
-  if (stamp !== undefined) {
-    const { currentPasswordStamp } = await import('@/services/auth');
-    if (stamp !== (await currentPasswordStamp(caller.userId))) {
-      throw new UnauthorizedError('Session ended. Sign in again.');
-    }
+  // outage doesn't sign every iOS user out. Imported here, not at the top, so
+  // modules that only issue or parse tokens don't open a database client.
+  const { currentPasswordStamp } = await import('@/services/auth');
+  const current = await currentPasswordStamp(caller.userId);
+  // A deleted account ends every token. A token without a stamp predates the
+  // stamp check: it still dies with the account, and otherwise runs out within
+  // 8 hours.
+  if (current === null || (stamp !== undefined && stamp !== current)) {
+    throw new UnauthorizedError('Session ended. Sign in again.');
   }
   return caller;
 }
