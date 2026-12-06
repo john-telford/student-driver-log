@@ -1,16 +1,39 @@
 # Student Driver Log
 
-A web app for logging behind-the-wheel practice hours toward an **Illinois learner's permit**,
-and exporting a printable report in the format the Illinois Secretary of State expects.
+Log supervised driving hours toward an **Illinois driver's license**, and print the report the
+Illinois Secretary of State expects. Free, and it runs in your browser at
+**[studentdriver.site](https://www.studentdriver.site)**.
 
-Illinois requires **50 hours** of supervised driving (**10 of them at night**) before a
-teen can take the road test. This app tracks those hours, shows progress toward both goals,
-and generates the SOS-format PDF to submit.
+## About
 
-> Personal project — built to track my son's permit hours. Live at
-> **[studentdriver.site](https://www.studentdriver.site)**.
+Student Driver Log started as a personal itch. When my son was working toward his Illinois
+driver's license, we needed to log 50 hours of supervised driving, 10 of them at night, and
+the spreadsheet we were using wasn't cutting it. So I built something better.
 
-## Features
+There are other apps that do this. This one is mine, and now yours too if it's useful.
+For students, an iPhone and iPad app, Teen Driver Log, is coming to the App Store.
+
+It's also a small demonstration of something I find genuinely exciting: people with a
+technical background can build real, production-quality software faster than ever before,
+with AI as a collaborator rather than just a tool. This app was built almost entirely with
+AI assistance, from the database schema to the authentication system to the PDF report
+generator. This repo is that code.
+
+## What it does
+
+- Tracks daytime and nighttime driving hours for each session
+- Supports multiple student accounts under one parent login
+- Generates a printable report matching Illinois SOS Form DSD X 152.4
+- Installs on Android home screens straight from the browser
+- An iPhone and iPad app for students, Teen Driver Log, coming to the App Store
+- Free: no subscriptions, no ads, no account required beyond your own login
+
+## Feedback & issues
+
+Found a bug? Have a suggestion? [Open an issue](https://github.com/john-telford/student-driver-log/issues)
+and I'll take a look.
+
+## Features in detail
 
 - **Parent and student accounts.** Parents self-register and create student accounts from
   their dashboard; a parent can manage multiple students. Both can log, edit, and delete trips.
@@ -21,7 +44,7 @@ and generates the SOS-format PDF to submit.
 - **Illinois SOS report.** Printable HTML view plus a one-click **PDF export** matching the
   SOS DSD X 152.4 column format.
 - **Password reset** via emailed link (Resend).
-- **REST API** (`/api/v1`) with Bearer-token auth, powering a native iOS client (separate repo).
+- **REST API** (`/api/v1`) with Bearer-token auth, powering the native iOS app (separate repo).
 
 ## Stack
 
@@ -34,6 +57,12 @@ and generates the SOS-format PDF to submit.
 - **Resend** for transactional email
 - **Vitest** (unit) + **Playwright** (e2e), run in **GitHub Actions**
 - Deployed on **Vercel**
+
+## Repo layout
+
+- `src/` is the app; `tests/e2e/` the Playwright suite; `drizzle/` the generated migrations.
+- `docs/` holds project docs, with BMAD planning and implementation artifacts under `docs/bmad/`.
+- `_bmad/` is the BMAD Method install that produced them, and `.claude/` holds the Claude Code instructions and skills.
 
 ## Getting started
 
@@ -81,6 +110,9 @@ Set these in `.env.local` (all config is env-based; nothing is committed):
   enforces ownership itself, so that `where studentId` clause *is* the security boundary.
 - The REST API mirrors the Auth.js identity with a standalone HS256 token so native clients
   never touch the session cookie.
+- **Sessions and API tokens are tied to the password they signed in with**
+  (`src/lib/password-stamp.ts`): a password reset or account deletion ends every earlier
+  session and token on its next request.
 
 ## REST API
 
