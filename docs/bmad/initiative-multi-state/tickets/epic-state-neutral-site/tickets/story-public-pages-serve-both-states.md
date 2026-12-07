@@ -12,7 +12,7 @@ context:
   - src/app/opengraph-image.tsx
   - src/app/(public)/faq/page.tsx
 after: [epic-michigan]
-refined: false
+refined: true
 hitl: false
 risk: low
 ---

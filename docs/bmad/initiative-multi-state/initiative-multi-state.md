@@ -69,8 +69,8 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 - Assumption: no OKRs; this is a personal project and the Done-when checks stand in for them.
 - Assumption: a student's state defaults to Illinois in the add-student form, and the parent can change it later.
 - Assumption: the terms and privacy pages keep Illinois governing law and add Michigan's Secretary of State to the not-affiliated line.
-- Open question: Show Michigan's Segment 2 checkpoint, and which reading? SOS pages say 30 hours including 2 at night; the log form says 30 daytime plus 2 night. Owner: John.
-- Open question: Michigan's Lesson No. column: leave it blank for handwriting, or add an optional lesson field to trips? Owner: John.
-- Open question: What replaces the Illinois route-marker shield on the login screen and brand mark: a state-neutral mark, or the student's own state? Owner: John.
+- Decision (John, 2026-12-07): the Segment 2 checkpoint is shown and uses the log form's reading, 30 daytime hours plus 2 night hours (stricter, so it meets both).
+- Decision (John, 2026-12-07): Lesson No. prints blank for handwriting; trips get no lesson field.
+- Decision (John, 2026-12-07): the Illinois shield is replaced by a shield for the student's own state. Pages with no student signed in (login, brand) still need a choice when E03 is built.
 - Source conflict: SOS pages (30 hours including 2 night) versus the Michigan log form (30 daytime and 2 night) for Segment 2; see research-state-rules.md.
 - Waits on iOS PR #1 because: E04's add-student state picker builds on the accounts screens in that open pull request.

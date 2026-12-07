@@ -12,7 +12,7 @@ context:
   - src/app/(app)/report/page.tsx
   - src/app/api/report/pdf/document.tsx
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
@@ -53,4 +53,4 @@ Verify: Download a Michigan test student's PDF and compare it side by side with 
 
 ## Notes
 
-- Open question: Lesson No. blank, or an optional lesson field on trips? Owner: John.
+- Decision (John, 2026-12-07): Lesson No. prints blank for handwriting; trips get no lesson field.

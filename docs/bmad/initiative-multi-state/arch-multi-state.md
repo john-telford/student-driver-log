@@ -43,6 +43,6 @@ INV-1 to INV-6 in `initiative-multi-state.md` bind every story. INV-1 has a test
 - Sunset-based night calculation and GPS logging (v1.5 scope in `SPEC.md`).
 - States other than Illinois and Michigan; adding one is a new rule-set file plus copy.
 
-## Open questions
+## Resolved questions
 
-- Open question: Michigan's Lesson No. column. The app has no lesson field; leave it blank for handwriting, or add an optional lesson field to trips? Owner: John.
+- Decision (John, 2026-12-07): Lesson No. prints blank for handwriting; trips get no lesson field.

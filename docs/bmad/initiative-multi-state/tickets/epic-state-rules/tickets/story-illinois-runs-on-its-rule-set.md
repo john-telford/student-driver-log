@@ -13,7 +13,7 @@ context:
   - src/app/(app)/report/page.tsx
   - src/app/api/report/pdf/document.tsx
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---

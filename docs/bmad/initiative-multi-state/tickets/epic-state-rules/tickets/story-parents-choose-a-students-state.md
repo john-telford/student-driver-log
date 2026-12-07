@@ -12,7 +12,7 @@ context:
   - src/app/(app)/students/new/add-student-form.tsx
   - src/app/api/v1/students/route.ts
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: low
 ---

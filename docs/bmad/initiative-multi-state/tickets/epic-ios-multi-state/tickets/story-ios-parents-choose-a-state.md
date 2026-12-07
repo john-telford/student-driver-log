@@ -9,7 +9,7 @@ invariants: [INV-3]
 context:
   - docs/bmad/initiative-multi-state/arch-multi-state.md
 after: [1]
-refined: false
+refined: true
 hitl: true
 risk: low
 ---

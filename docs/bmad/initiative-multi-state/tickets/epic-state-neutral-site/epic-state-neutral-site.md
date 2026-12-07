@@ -62,4 +62,4 @@ A Michigan family landing on studentdriver.site sees that the tracker is for the
 
 ## Notes
 
-- Open question: What replaces the Illinois shield: a state-neutral mark, or the student's state? Owner: John. Blocks E03-REQ-04.
+- Decision (John, 2026-12-07): the Illinois shield is replaced by a shield for the student's own state. Pages with no student signed in (login, brand) still need a choice when E03 is built.

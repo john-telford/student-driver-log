@@ -71,6 +71,6 @@ A Michigan parent picks Michigan for their teen, sees progress toward Segment 2 
 
 ## Notes
 
-- Open question: Show the Segment 2 checkpoint, and as 30 hours including 2 night (SOS pages) or 30 daytime plus 2 night (log form)? Owner: John. Blocks E02-REQ-03.
-- Open question: Lesson No. column blank for handwriting, or an optional lesson field on trips? Owner: John. Shapes E02-REQ-06.
+- Decision (John, 2026-12-07): the Segment 2 checkpoint is shown and uses the log form's reading, 30 daytime hours plus 2 night hours (stricter, so it meets both).
+- Decision (John, 2026-12-07): Lesson No. prints blank for handwriting; trips get no lesson field.
 - Assumption: the app's location and notes print in Michigan's Notes column, as "Highway · clear roads", until John settles Lesson No.

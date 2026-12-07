@@ -11,7 +11,7 @@ context:
   - src/app/(public)/brand/page.tsx
   - design-system/readme.md
 after: []
-refined: false
+refined: true
 hitl: true
 risk: low
 ---
@@ -45,4 +45,4 @@ Verify: Open the login page and see the new mark.
 
 ## Notes
 
-- Open question: State-neutral mark, or the student's own state? Owner: John.
+- Decision (John, 2026-12-07): the Illinois shield is replaced by a shield for the student's own state. Pages with no student signed in (login, brand) still need a choice when E03 is built.

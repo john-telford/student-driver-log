@@ -12,7 +12,7 @@ context:
   - src/app/(app)/dashboard/page.tsx
   - src/app/(app)/trips/new/trip-form.tsx
 after: [epic-state-rules]
-refined: false
+refined: true
 hitl: false
 risk: low
 ---
@@ -58,4 +58,4 @@ Verify: Add a Michigan test student with a few trips and see two progress cards 
 
 ## Notes
 
-- Open question: Segment 2 reading (30 including 2 night, or 30 daytime plus 2 night). Owner: John.
+- Decision (John, 2026-12-07): the Segment 2 checkpoint is shown and uses the log form's reading, 30 daytime hours plus 2 night hours (stricter, so it meets both).

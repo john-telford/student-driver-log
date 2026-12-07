@@ -9,7 +9,7 @@ invariants: [INV-1, INV-2, INV-3]
 context:
   - docs/bmad/initiative-multi-state/arch-multi-state.md
 after: [epic-michigan, epic-state-neutral-site]
-refined: false
+refined: true
 hitl: true
 risk: medium
 ---

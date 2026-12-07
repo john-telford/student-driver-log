@@ -11,7 +11,6 @@ after = ["epic-state-rules"]
 hitl = false
 risk = "low"
 refine = true
-unknown = "Which Segment 2 reading should the checkpoint use: 30 hours including 2 at night, or 30 daytime plus 2 night?"
 
 [[entry]]
 id = 2
@@ -26,4 +25,3 @@ after = [1]
 hitl = false
 risk = "medium"
 refine = true
-unknown = "Should Lesson No. print blank for handwriting, or should trips get an optional lesson field?"
