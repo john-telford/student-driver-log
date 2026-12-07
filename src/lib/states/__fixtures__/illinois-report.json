@@ -1,0 +1,20 @@
+{
+  "withTrips": {
+    "daytimeMinutes": 120,
+    "nighttimeMinutes": 30,
+    "totalMinutes": 150,
+    "totalRequiredMinutes": 3000,
+    "nightRequiredMinutes": 600,
+    "totalPercent": 5,
+    "nightPercent": 5
+  },
+  "noTrips": {
+    "daytimeMinutes": 0,
+    "nighttimeMinutes": 0,
+    "totalMinutes": 0,
+    "totalRequiredMinutes": 3000,
+    "nightRequiredMinutes": 600,
+    "totalPercent": 0,
+    "nightPercent": 0
+  }
+}

@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { and, eq, inArray, or } from 'drizzle-orm';
 import { db } from '@/db';
-import { passwordResetTokens, trips, users, type UserType } from '@/db/schema';
+import { passwordResetTokens, trips, users, type StateCode, type UserType } from '@/db/schema';
 import { validatePassword } from '@/lib/password';
 import { passwordStamp } from '@/lib/password-stamp';
 import { NotFoundError, ValidationError } from './errors';
@@ -27,7 +27,7 @@ export type CreatedAccount = {
   passwordStamp: string;
 };
 
-export type StudentSummary = { id: number; name: string; email: string };
+export type StudentSummary = { id: number; name: string; email: string; state: StateCode };
 
 function normalize(input: AccountInput) {
   return {
@@ -88,14 +88,14 @@ export async function createStudent(parentId: number, input: AccountInput): Prom
   const [created] = await db
     .insert(users)
     .values({ name, email, passwordHash, userType: 'student', parentId })
-    .returning({ id: users.id, name: users.name, email: users.email });
+    .returning({ id: users.id, name: users.name, email: users.email, state: users.state });
   return created;
 }
 
 // A parent's students, oldest first (the order the web selector shows).
 export async function listStudents(parentId: number): Promise<StudentSummary[]> {
   return db
-    .select({ id: users.id, name: users.name, email: users.email })
+    .select({ id: users.id, name: users.name, email: users.email, state: users.state })
     .from(users)
     .where(and(eq(users.parentId, parentId), eq(users.userType, 'student')))
     .orderBy(users.id);

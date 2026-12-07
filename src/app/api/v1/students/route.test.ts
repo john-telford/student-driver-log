@@ -30,10 +30,11 @@ function post(body: unknown): Request {
 describe('GET /api/v1/students', () => {
   it("lists the parent's students", async () => {
     vi.mocked(requireApiUser).mockResolvedValue(parent);
-    vi.mocked(listStudents).mockResolvedValue([{ id: 42, name: 'Avery', email: 'a@example.com' }]);
+    vi.mocked(listStudents).mockResolvedValue([{ id: 42, name: 'Avery', email: 'a@example.com', state: 'IL' }]);
     const res = await GET(new Request(url));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual([{ id: 42, name: 'Avery', email: 'a@example.com' }]);
+    // Each row names the student's state (E01-REQ-06), beside the original fields.
+    expect(await res.json()).toEqual([{ id: 42, name: 'Avery', email: 'a@example.com', state: 'IL' }]);
     expect(listStudents).toHaveBeenCalledWith(7);
   });
 
@@ -52,10 +53,11 @@ describe('GET /api/v1/students', () => {
 describe('POST /api/v1/students', () => {
   it('adds a student under the parent with 201', async () => {
     vi.mocked(requireApiUser).mockResolvedValue(parent);
-    vi.mocked(createStudent).mockResolvedValue({ id: 43, name: 'Blake', email: 'b@example.com' });
+    vi.mocked(createStudent).mockResolvedValue({ id: 43, name: 'Blake', email: 'b@example.com', state: 'IL' });
     const body = { name: 'Blake', email: 'b@example.com', password: 'granite-orbit-47' };
     const res = await POST(post(body));
     expect(res.status).toBe(201);
+    expect(await res.json()).toEqual({ id: 43, name: 'Blake', email: 'b@example.com', state: 'IL' });
     expect(createStudent).toHaveBeenCalledWith(7, body);
   });
 

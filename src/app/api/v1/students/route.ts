@@ -16,7 +16,7 @@ function requireParent(caller: ApiCaller): number {
   return caller.userId;
 }
 
-// GET /api/v1/students — [{ id, name, email }], oldest first.
+// GET /api/v1/students — [{ id, name, email, state }], oldest first.
 export async function GET(request: Request): Promise<Response> {
   try {
     const parentId = requireParent(await requireApiUser(request));
@@ -30,7 +30,7 @@ export async function GET(request: Request): Promise<Response> {
   }
 }
 
-// POST /api/v1/students — { name, email, password } → 201 { id, name, email }.
+// POST /api/v1/students — { name, email, password } → 201 { id, name, email, state }.
 // The same rules as the website's "Add a Student" form.
 export async function POST(request: Request): Promise<Response> {
   try {

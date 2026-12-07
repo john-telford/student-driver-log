@@ -98,10 +98,11 @@ describe('createStudent / listStudents / assertParentOwnsStudent', () => {
     await createStudent(other.id, { name: 'Casey', email: 'casey@example.com', password: STRONG });
 
     const created = await createStudent(parent.id, { name: 'Drew', email: 'Drew@Example.com', password: STRONG });
-    expect(created).toMatchObject({ name: 'Drew', email: 'drew@example.com' });
+    expect(created).toMatchObject({ name: 'Drew', email: 'drew@example.com', state: 'IL' });
 
     const list = await listStudents(parent.id);
     expect(list.map((s) => s.name)).toEqual(['Avery', 'Blake', 'Drew']);
+    expect(list.map((s) => s.state)).toEqual(['IL', 'IL', 'IL']);
     expect(list[0]).not.toHaveProperty('passwordHash');
   });
 
