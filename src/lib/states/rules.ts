@@ -81,3 +81,11 @@ export function getStateRules(code: string): StateRules {
 export function licenseMilestone(rules: StateRules): Milestone {
   return rules.milestones[rules.milestones.length - 1];
 }
+
+// The supported states as form options, built on the server and passed to
+// client forms so the rule sets stay out of the browser bundle.
+export type StateOption = { code: StateCode; name: string };
+
+export function stateOptions(): StateOption[] {
+  return stateCodes.map((code) => ({ code, name: getStateRules(code).name }));
+}

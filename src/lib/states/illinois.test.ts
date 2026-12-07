@@ -11,6 +11,10 @@ import { join, relative, sep } from 'node:path';
 // - INV-6 / E01-REQ-02: the state migration gives every existing user 'IL'.
 // - INV-2: requirement and form literals live only in src/lib/states/.
 // - INV-5: the rule set cites its sources and the date they were checked.
+//
+// Story 1.2 (E01-REQ-11) re-captured only the dashboard fixture: it gains the
+// state-name line under the Progress heading and nothing else. The report,
+// HTML log and PDF fixtures are still the 1.1 captures.
 
 vi.hoisted(() => {
   process.env.DATABASE_URL = ':memory:';
@@ -124,6 +128,36 @@ describe('INV-1: Illinois output is unchanged', () => {
     const emptyDash = markup(await DashboardPage());
     expect(textOf(emptyDash)).toEqual(dashboardFixture.studentNoTrips.text);
     expect(emptyDash).toBe(dashboardFixture.studentNoTrips.markup);
+  });
+});
+
+describe('E01-REQ-11: the dashboard and the report screen name the state', () => {
+  const name = getStateRules('IL').name;
+
+  it('the dashboard shows the rule set name under the Progress heading', async () => {
+    asParent();
+    const html = markup(await DashboardPage());
+    expect(textOf(html)).toContain(`${name} requirements`);
+    expect(html).toMatch(new RegExp(`Progress — Avery Student</h2><p class="[^"]*">${name} requirements</p>`));
+
+    asEmptyStudent();
+    expect(textOf(markup(await DashboardPage()))).toContain(`${name} requirements`);
+  });
+
+  it('the report screen header shows the rule set name, outside the printed log', async () => {
+    asParent();
+    const html = markup(await ReportPage());
+    const cut = html.indexOf('<div class="report-container">');
+    expect(cut).toBeGreaterThan(0);
+    const header = html.slice(0, cut);
+    expect(header).toContain('print:hidden');
+    expect(textOf(header)).toContain(name);
+
+    asEmptyStudent();
+    const emptyHtml = markup(await ReportPage());
+    const emptyCut = emptyHtml.indexOf('<div class="report-container">');
+    expect(emptyCut).toBeGreaterThan(0);
+    expect(textOf(emptyHtml.slice(0, emptyCut))).toContain(name);
   });
 });
 

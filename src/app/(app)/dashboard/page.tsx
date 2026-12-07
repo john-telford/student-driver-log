@@ -126,6 +126,9 @@ export default async function DashboardPage() {
           <h2 className="text-sm font-black uppercase tracking-wide text-foreground">
             Progress{selectedStudentName ? ` — ${selectedStudentName}` : ''}
           </h2>
+          {/* The student's state, from the rule set. -mt-5 pulls it up under the
+              heading against the card's space-y-6, so the card gains only this line. */}
+          <p className="-mt-5 text-xs text-muted-foreground">{report.stateName} requirements</p>
 
           {/* Stat row */}
           <div className="grid grid-cols-3 gap-4">

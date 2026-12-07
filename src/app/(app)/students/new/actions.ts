@@ -11,6 +11,7 @@ export type AddStudentState = {
     name?: string;
     email?: string;
     password?: string;
+    state?: string;
     form?: string;
   };
 };
@@ -34,6 +35,7 @@ export async function addStudentAction(
       name: formData.get('name'),
       email,
       password: formData.get('password'),
+      state: formData.get('state'),
     });
   } catch (err) {
     if (err instanceof ValidationError) {

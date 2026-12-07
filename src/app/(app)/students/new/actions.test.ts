@@ -25,11 +25,12 @@ beforeAll(async () => {
   await db.insert(users).values({ id: 1, email: 'p@example.com', passwordHash: 'x', name: 'Parent', userType: 'parent' });
 });
 
-function form(name: string, email: string, password: string): FormData {
+function form(name: string, email: string, password: string, state?: string): FormData {
   const f = new FormData();
   f.set('name', name);
   f.set('email', email);
   f.set('password', password);
+  if (state !== undefined) f.set('state', state);
   return f;
 }
 
@@ -85,5 +86,24 @@ describe('addStudentAction password rule', () => {
     expect(events[0].account).toBe(events[1].account);
     expect(lines.join('\n')).not.toContain('kim@example.com');
     warn.mockRestore();
+  });
+});
+
+// Story 1.2 (E01-REQ-07, E01-REQ-09): the form's state field.
+describe('addStudentAction state', () => {
+  it('saves the chosen state', async () => {
+    redirect.mockClear();
+    await addStudentAction(undefined, form('Morgan Lee', 'morgan@example.com', 'gravel-lantern-42', 'IL'));
+    const [row] = await db.select({ state: users.state }).from(users).where(eq(users.email, 'morgan@example.com'));
+    expect(row).toEqual({ state: 'IL' });
+    expect(redirect).toHaveBeenCalledWith('/dashboard');
+  });
+
+  it('returns errors.state for an unsupported state and creates no student', async () => {
+    redirect.mockClear();
+    const res = await addStudentAction(undefined, form('Morgan Lee', 'morgan2@example.com', 'gravel-lantern-42', 'ZZ'));
+    expect(res).toEqual({ errors: { state: 'Choose a supported state.' } });
+    expect(await studentExists('morgan2@example.com')).toBe(false);
+    expect(redirect).not.toHaveBeenCalled();
   });
 });

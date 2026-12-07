@@ -30,8 +30,10 @@ export async function GET(request: Request): Promise<Response> {
   }
 }
 
-// POST /api/v1/students — { name, email, password } → 201 { id, name, email, state }.
-// The same rules as the website's "Add a Student" form.
+// POST /api/v1/students — { name, email, password, state? } → 201 { id, name, email, state }.
+// `state` is optional: a supported code ('IL'), or left out for Illinois (iOS
+// 1.0 sends none). An unsupported code is a 400 on `fields.state`. The same
+// rules as the website's "Add a Student" form.
 export async function POST(request: Request): Promise<Response> {
   try {
     const parentId = requireParent(await requireApiUser(request));

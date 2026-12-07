@@ -46,7 +46,7 @@ export default async function ReportPage() {
     .orderBy(trips.tripDate, trips.id);
 
   const { rows, totalDay, totalNight } = withRunningTotals(tripRows);
-  const { logForm } = await getStudentStateRules(studentId);
+  const { logForm, name: stateName } = await getStudentStateRules(studentId);
 
   const today = new Date().toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric',
@@ -61,6 +61,7 @@ export default async function ReportPage() {
           {studentName && (
             <p className="text-sm text-muted-foreground mt-0.5">{studentName}</p>
           )}
+          <p className="text-xs text-muted-foreground mt-0.5">{stateName}</p>
         </div>
         <ReportActions />
       </div>

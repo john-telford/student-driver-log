@@ -3,6 +3,7 @@ import { and, eq, inArray, or } from 'drizzle-orm';
 import { db } from '@/db';
 import { passwordResetTokens, trips, users, type StateCode, type UserType } from '@/db/schema';
 import { validatePassword } from '@/lib/password';
+import { isStateCode } from '@/lib/states/rules';
 import { passwordStamp } from '@/lib/password-stamp';
 import { NotFoundError, ValidationError } from './errors';
 
@@ -15,7 +16,8 @@ import { NotFoundError, ValidationError } from './errors';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export type AccountInput = { name?: unknown; email?: unknown; password?: unknown };
+// `state` applies to students only (registerParent ignores it).
+export type AccountInput = { name?: unknown; email?: unknown; password?: unknown; state?: unknown };
 
 export type CreatedAccount = {
   id: number;
@@ -28,6 +30,17 @@ export type CreatedAccount = {
 };
 
 export type StudentSummary = { id: number; name: string; email: string; state: StateCode };
+
+const STATE_MESSAGE = 'Choose a supported state.';
+
+// A student's state: missing means Illinois, so a client that predates state
+// (iOS 1.0) keeps working unchanged (INV-3). Anything else must be a
+// supported code exactly as listed ('IL', not 'il').
+function studentState(value: unknown): StateCode {
+  if (value === undefined || value === null) return 'IL';
+  if (!isStateCode(value)) throw new ValidationError(STATE_MESSAGE, { state: STATE_MESSAGE });
+  return value;
+}
 
 function normalize(input: AccountInput) {
   return {
@@ -79,6 +92,7 @@ export async function createStudent(parentId: number, input: AccountInput): Prom
   if (!EMAIL_RE.test(email)) throw new ValidationError('Enter a valid email.', { email: 'Enter a valid email.' });
   const passwordError = validatePassword(password, { name, email, forStudent: true });
   if (passwordError) throw new ValidationError(passwordError, { password: passwordError });
+  const state = studentState(input.state);
 
   if (await emailTaken(email)) {
     throw new ValidationError('That email is already in use.', { email: 'That email is already in use.' });
@@ -87,9 +101,26 @@ export async function createStudent(parentId: number, input: AccountInput): Prom
   const passwordHash = await bcrypt.hash(password, 12);
   const [created] = await db
     .insert(users)
-    .values({ name, email, passwordHash, userType: 'student', parentId })
+    .values({ name, email, passwordHash, userType: 'student', parentId, state })
     .returning({ id: users.id, name: users.name, email: users.email, state: users.state });
   return created;
+}
+
+// A parent moves one of their students to another supported state
+// (arch-multi-state AD-7). Only `users.state` changes: trips are never
+// rewritten, and the requirements and log layout follow the new rule set.
+// Throws ValidationError on an unsupported code and NotFoundError unless the
+// student is the parent's own.
+export async function setStudentState(parentId: number, studentId: number, state: unknown): Promise<StudentSummary> {
+  if (!isStateCode(state)) throw new ValidationError(STATE_MESSAGE, { state: STATE_MESSAGE });
+  await assertParentOwnsStudent(parentId, studentId);
+  const [updated] = await db
+    .update(users)
+    .set({ state })
+    .where(and(eq(users.id, studentId), eq(users.parentId, parentId), eq(users.userType, 'student')))
+    .returning({ id: users.id, name: users.name, email: users.email, state: users.state });
+  if (!updated) throw new NotFoundError('Student not found.');
+  return updated;
 }
 
 // A parent's students, oldest first (the order the web selector shows).

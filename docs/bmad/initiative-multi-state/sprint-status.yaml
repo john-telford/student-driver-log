@@ -5,7 +5,7 @@
 # States: backlog, ready-for-dev, in-progress, review, done, blocked.
 # refined: false means the story waits on John's story review.
 
-last_updated: 2026-12-07T02:23:48Z
+last_updated: 2026-12-07T02:36:01Z
 initiative: initiative-multi-state
 tracking_system: file-system
 stories_total: 8
@@ -14,7 +14,7 @@ development_status:
   # Epic 1: State rules as data (epic-state-rules), one PR
   epic-1: in-progress
   1-1-illinois-runs-on-its-rule-set: review  # refined: true
-  1-2-parents-choose-a-students-state: backlog  # refined: true
+  1-2-parents-choose-a-students-state: review  # refined: true
 
   # Epic 2: Michigan (epic-michigan), one PR
   epic-2: backlog

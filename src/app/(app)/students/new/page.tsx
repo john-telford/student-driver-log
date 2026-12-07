@@ -1,6 +1,7 @@
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { stateOptions } from '@/lib/states/rules';
 import AddStudentForm from './add-student-form';
 
 export default async function AddStudentPage() {
@@ -20,7 +21,7 @@ export default async function AddStudentPage() {
         <h1 className="text-xl font-black uppercase tracking-wide text-foreground">Add a Student</h1>
       </div>
       <div className="rounded border border-border bg-card p-6">
-        <AddStudentForm />
+        <AddStudentForm stateOptions={stateOptions()} />
       </div>
     </div>
   );

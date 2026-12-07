@@ -29,6 +29,8 @@ export type SecurityEventName =
   | 'trip.not_found'
   | 'web.forbidden'
   | 'student.added'
+  | 'student.not_found'
+  | 'student.state_changed'
   | 'account.deleted';
 
 export type SecurityEventFields = {
