@@ -49,21 +49,23 @@ A parent can see and set each student's state, and every requirement and log lay
 - **E01-REQ-13 — iOS on an older server:** IF a response lacks the new state fields, THEN the iOS app shall show today's screens.
 - **E01-REQ-14 — iOS state picker:** WHEN a parent adds a student in the iOS app, the add-student screen shall let the parent choose a supported state and send it.
 - **E01-REQ-15 — iOS students list:** Account's Students section shall show each student's state.
+- **E01-REQ-16 — Change state by API:** WHEN a parent sends a supported state to `PATCH /api/v1/students/{id}` for their own student, the API shall save it and keep every trip.
+- **E01-REQ-17 — iOS change state:** WHEN a parent picks a state for a student in Account's Students section, the iOS app shall send it and show the saved state.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | Illinois runs on its rule set: column, backfill, rule set, report, dashboard, HTML log, PDF and API fields | E01-REQ-01, E01-REQ-02, E01-REQ-03, E01-REQ-04, E01-REQ-05, E01-REQ-06 | INV-1, INV-2, INV-3, INV-4, INV-5, INV-6 | — |
-| **S2** | Parents choose and change a student's state on the web and the API | E01-REQ-07, E01-REQ-08, E01-REQ-09, E01-REQ-10, E01-REQ-11 | INV-1, INV-3, INV-4 | — |
+| **S2** | Parents choose and change a student's state on the web and the API | E01-REQ-07, E01-REQ-08, E01-REQ-09, E01-REQ-10, E01-REQ-11, E01-REQ-16 | INV-1, INV-3, INV-4 | — |
 | **S3** | iOS names each student's state on the dashboard and report (iOS repo) | E01-REQ-12, E01-REQ-13 | INV-1, INV-3 | — |
-| **S4** | iOS parents choose a state when adding a student; Students list names it (iOS repo) | E01-REQ-14, E01-REQ-15 | INV-3, INV-4 | — |
+| **S4** | iOS parents choose a state when adding a student and change it later; Students list names it (iOS repo) | E01-REQ-14, E01-REQ-15, E01-REQ-17 | INV-3, INV-4 | — |
 
 ## Done when
 
 - The Illinois dashboard, HTML log, PDF text and `/api/v1/report` payload match fixtures captured before the change (INV-1).
 - `/api/v1/report`, `/me` and `/students` carry the new fields, and every existing API test passes unchanged (INV-3).
-- A parent adds a student with a state and changes it later on the web.
+- A parent adds a student with a state and changes it later, on the web and in the iOS app.
 - `npm test`, `npm run test:e2e` and `npm run build` pass on the epic branch.
 - `scripts/verify.sh --clean --app` passes on the iOS epic branch on John's Mac, and the current iOS app (iOS PR #1) works against PR #104's preview.
 
@@ -71,7 +73,6 @@ A parent can see and set each student's state, and every requirement and log lay
 
 - Non-goal: Michigan's rule set and log layout (E02).
 - Non-goal: copy on public pages and the brand mark (E03).
-- Non-goal: changing an existing student's state in the iOS app; it stays on the website unless John adds a `PATCH /api/v1/students/{id}` route.
 - Touch point: the Turso production migration runs on deploy after John merges; owner: epic-state-rules.
 
 ## References

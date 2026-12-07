@@ -14,9 +14,9 @@ export type StudentStateFormState = {
   };
 };
 
-// A parent changes one of their students' state (arch-multi-state AD-7). Web
-// only: /api/v1 has no endpoint for this. Trips stay as they are; the
-// requirements and the log follow the new state's rule set.
+// A parent changes one of their students' state (arch-multi-state AD-7); the
+// iOS app does the same through PATCH /api/v1/students/:id. Trips stay as they
+// are; the requirements and the log follow the new state's rule set.
 export async function changeStudentStateAction(
   _prev: StudentStateFormState | undefined,
   formData: FormData

@@ -37,7 +37,7 @@ deferred: []
 
 **Always:** INV-1 the printed Illinois log, the PDF and every `/api/v1` field stay as before; the dashboard changes only by the state name. INV-3 `POST /api/v1/students` without `state` behaves exactly as today. INV-4 a student always holds exactly one supported state. A state change touches only `users.state`; trips are never rewritten. Only the parent who owns a student can change it. State names come from the rule set (`getStateRules(code).name`), never a literal.
 
-**Never:** Michigan's rule set or any second state (2.1). Public pages or the brand mark (3.1, 3.2). A state on parents, a parent-level default, or a state on registration. A new `/api/v1` endpoint for changing state (web only per AD-7). Hand-written SQL or a schema change. New dependencies or new UI libraries.
+**Never:** Michigan's rule set or any second state (2.1). Public pages or the brand mark (3.1, 3.2). A state on parents, a parent-level default, or a state on registration. Hand-written SQL or a schema change. New dependencies or new UI libraries.
 
 ## I/O & Edge-Case Matrix
 
@@ -142,3 +142,8 @@ Status: built
 - **Verification:** `npx vitest --run` 325 passed; `npx tsc --noEmit` clean; `npm run build` succeeds with `/students`; eslint clean on touched files; HTML, PDF and report fixtures unchanged; e2e left to CI.
 - **Residual risks:** `students-state.spec.ts` has not run (no browser here); it relies on the form's aria-label and an exact "Illinois" text match. The dashboard state line uses `-mt-5` spacing and needs a visual look.
 
+
+
+## Change log
+
+- 2026-12-07: John chose in-app state changes ("Add it to iOS"), so `PATCH /api/v1/students/{id}` (E01-REQ-16) was added to this story, reversing the web-only line above.

@@ -16,17 +16,17 @@ deferred: []
 
 ## Intent
 
-**Traces:** E01-REQ-14, E01-REQ-15, INV-3, INV-4
+**Traces:** E01-REQ-14, E01-REQ-15, E01-REQ-17, INV-3, INV-4
 
 **Problem:** A parent who adds a student in the iOS app can't choose a state, while the website's Add a Student can.
 
-**Approach:** `SupportedState` in DriverLogKit lists the states the app offers (Illinois until epic 2). Add a Student gets a State picker, Illinois chosen to start, and `createStudent` sends `state` in `POST /api/v1/students`.
+**Approach:** `SupportedState` in DriverLogKit lists the states the app offers (Illinois until epic 2). Add a Student gets a State picker, Illinois chosen to start, and `createStudent` sends `state` in `POST /api/v1/students`. Each Students row on Account has a State menu that calls `PATCH /api/v1/students/{id}` and replaces the row with the saved student.
 
 ## Boundaries & Constraints
 
 **Always:** registration's request is unchanged. The picker's list grows only in each epic's iOS PR, after the web side ships.
 
-**Never:** changing a student's state in the app (no `/api/v1` endpoint for it, AD-7; John decides on parity). New dependencies.
+**Never:** a change that rewrites trips. New dependencies.
 
 </intent-contract>
 
