@@ -5,28 +5,28 @@
 # States: backlog, ready-for-dev, in-progress, review, done, blocked.
 # refined: false means the story waits on John's story review.
 
-last_updated: 2026-12-07T01:50:06Z
+last_updated: 2026-12-07T02:02:26Z
 initiative: initiative-multi-state
 tracking_system: file-system
 stories_total: 8
 
 development_status:
   # Epic 1: State rules as data (epic-state-rules), one PR
-  epic-1: backlog
-  1-1-illinois-runs-on-its-rule-set: backlog  # refined: false
-  1-2-parents-choose-a-students-state: backlog  # refined: false
+  epic-1: in-progress
+  1-1-illinois-runs-on-its-rule-set: ready-for-dev  # refined: true
+  1-2-parents-choose-a-students-state: backlog  # refined: true
 
   # Epic 2: Michigan (epic-michigan), one PR
   epic-2: backlog
-  2-1-michigan-students-track-their-progress: backlog  # refined: false
-  2-2-michigan-families-print-the-michigan-log: backlog  # refined: false
+  2-1-michigan-students-track-their-progress: backlog  # refined: true
+  2-2-michigan-families-print-the-michigan-log: backlog  # refined: true
 
   # Epic 3: State-neutral website (epic-state-neutral-site), one PR
   epic-3: backlog
-  3-1-public-pages-serve-both-states: backlog  # refined: false
-  3-2-a-state-neutral-brand-mark: backlog  # refined: false
+  3-1-public-pages-serve-both-states: backlog  # refined: true
+  3-2-a-state-neutral-brand-mark: backlog  # refined: true
 
   # Epic 4: iOS follows the student's state (epic-ios-multi-state), one PR
   epic-4: backlog
-  4-1-ios-shows-each-students-state-rules: backlog  # refined: false
-  4-2-ios-parents-choose-a-state: backlog  # refined: false
+  4-1-ios-shows-each-students-state-rules: backlog  # refined: true
+  4-2-ios-parents-choose-a-state: backlog  # refined: true
