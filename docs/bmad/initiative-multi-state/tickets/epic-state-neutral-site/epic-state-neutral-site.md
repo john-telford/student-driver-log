@@ -2,7 +2,7 @@
 type: epic
 title: "The website serves families in either state"
 parent: initiative-multi-state
-covers: [CAP-3]
+covers: [CAP-3, CAP-4]
 okrs: []
 invariants: [INV-1, INV-2]
 sources:
@@ -18,7 +18,7 @@ risk: low
 
 ## Description
 
-The public site, metadata, social image, login sign and project docs all say Illinois today. This epic rewrites them for Illinois and Michigan, makes the FAQ read each rule set, and replaces the Illinois route-marker shield with the mark John picks. Web repository only.
+The public site, metadata, social image, login sign and project docs all say Illinois today. This epic rewrites them for Illinois and Michigan, makes the FAQ read each rule set, and replaces the Illinois route-marker shield with the mark John picks. Ships as a web pull request (S1, S2) and an iOS pull request (S3: the iOS login mark and the App Store listing), reviewed together.
 
 ## Outcome
 
@@ -36,6 +36,8 @@ A Michigan family landing on studentdriver.site sees that the tracker is for the
 - **E03-REQ-03 — Public pages:** The home, about, terms and privacy pages shall name both supported states.
 - **E03-REQ-04 — Brand mark:** The login screen and the brand page shall show the mark John picks in place of the Illinois route marker.
 - **E03-REQ-05 — Project docs:** README, SPEC.md, PROJECT-OVERVIEW.md, .claude/CLAUDE.md and docs/ shall describe multi-state support.
+- **E03-REQ-06 — iOS brand mark:** The iOS login screen shall show the brand mark chosen in S2.
+- **E03-REQ-07 — App Store copy:** The App Store listing draft shall describe Illinois and Michigan support.
 
 ## Story Coverage Matrix
 
@@ -43,6 +45,7 @@ A Michigan family landing on studentdriver.site sees that the tracker is for the
 | --- | --- | --- | --- | --- |
 | **S1** | Public pages, metadata, FAQ and docs name both states | E03-REQ-01, E03-REQ-02, E03-REQ-03, E03-REQ-05 | INV-2 | — |
 | **S2** | State-neutral brand mark on login and the brand page | E03-REQ-04 | INV-1 | — |
+| **S3** | iOS login mark and App Store listing draft (iOS repo) | E03-REQ-06, E03-REQ-07 | INV-1 | — |
 
 ## Done when
 

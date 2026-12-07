@@ -27,7 +27,7 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 | CAP-1 | State rules as data: each student has a state, and requirements and the log come from that state's rule set. | E01 epic-state-rules | — |
 | CAP-2 | Michigan: Michigan students track the 50/10-hour road-test requirement and the Segment 2 checkpoint, and print a Michigan supervised driving log. | E02 epic-michigan | — |
 | CAP-3 | State-neutral web: the public site, brand mark and docs serve families in either state. | E03 epic-state-neutral-site | — |
-| CAP-4 | iOS follows the student's state: progress, report table, form name and the add-student flow use the server's rule set. | E04 epic-ios-multi-state | — |
+| CAP-4 | iOS follows the student's state: progress, report table, form name and the add-student flow use the server's rule set. | E01, E02, E03 (an iOS story in each) | — |
 
 ## Invariants
 
@@ -52,7 +52,7 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 - Non-goal: computing night time from sunset; night minutes stay user-entered (GPS is v1.5 scope).
 - Non-goal: states beyond Illinois and Michigan.
 - Non-goal: submitting or certifying hours for a family; the printed log leaves initials and signatures blank.
-- Touch point: App Store listing text for the iOS app; John enters it in App Store Connect; owner: E04.
+- Touch point: App Store listing text for the iOS app; John enters it in App Store Connect; owner: E03.
 - Touch point: Turso production database migration runs on deploy after John merges; owner: E01.
 
 ## References
@@ -65,7 +65,7 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 ## Notes
 
 - Decision: 2026-12-06 — Planned with BMAD v7.2.0 from John's fork (agentic-capacity overlay installed); Sofia wrote the initiative directly from the research, with no separate PRD, at personal-project stakes.
-- Decision: 2026-12-06 — Epics follow John's workflow: story review before building, epic review at the end, one pull request per epic. E01 to E03 are web pull requests; E04 is an iOS pull request.
+- Decision: 2026-12-06 — Epics follow John's workflow: story review before building, epic review at the end, one pull request per epic. E01 to E03 are web pull requests; E04 is an iOS pull request. Superseded 2026-12-07, below.
 - Assumption: no OKRs; this is a personal project and the Done-when checks stand in for them.
 - Assumption: a student's state defaults to Illinois in the add-student form, and the parent can change it later.
 - Assumption: the terms and privacy pages keep Illinois governing law and add Michigan's Secretary of State to the not-affiliated line.
@@ -73,4 +73,5 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 - Decision (John, 2026-12-07): Lesson No. prints blank for handwriting; trips get no lesson field.
 - Decision (John, 2026-12-07): the Illinois shield is replaced by a shield for the student's own state. Pages with no student signed in (login, brand) still need a choice when E03 is built.
 - Source conflict: SOS pages (30 hours including 2 night) versus the Michigan log form (30 daytime and 2 night) for Segment 2; see research-state-rules.md.
-- Waits on iOS PR #1 because: E04's add-student state picker builds on the accounts screens in that open pull request.
+- Decision (John, 2026-12-07): "The changes need to move in lockstep." Epic 4 is folded into E01 to E03: each epic ships a web pull request and an iOS pull request (john-telford/student-driver-log-ios), reviewed together. The web pull request merges first, since a merge deploys and App Review tests the app against production.
+- Waits on iOS PR #1 because: every iOS story builds on its parent accounts (the add-student screen and the Students section). The iOS pull requests stack on PR #1's branch and retarget to main when it merges.

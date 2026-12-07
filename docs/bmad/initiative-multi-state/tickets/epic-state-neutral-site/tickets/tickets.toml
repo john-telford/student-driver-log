@@ -25,3 +25,17 @@ after = []
 hitl = true
 risk = "low"
 refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "iOS brand mark and App Store listing"
+description = "The iOS login screen shows the mark John picks in S2, and the App Store listing draft names both states. John enters the listing and submits to App Review."
+verify = "The iOS login previews show the new mark, and docs/app-store/listing.md names Illinois and Michigan."
+covers = ["E03-REQ-06", "E03-REQ-07"]
+invariants = ["INV-1"]
+after = [2]
+hitl = true
+risk = "low"
+refine = true
+notes = ["iOS repo."]

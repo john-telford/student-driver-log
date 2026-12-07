@@ -25,3 +25,31 @@ after = [1]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "iOS names each student's state"
+description = "DriverLogKit decodes the new state fields as optional; the iOS dashboard says \"Illinois requirements\" and the report header names the state, as the website does."
+verify = "Against PR #104's preview, an Illinois student's dashboard and report name Illinois; against today's server both look unchanged."
+covers = ["E01-REQ-12", "E01-REQ-13"]
+invariants = ["INV-1", "INV-3"]
+after = [1]
+hitl = true
+risk = "low"
+refine = true
+notes = ["iOS repo, stacked on iOS PR #1. John runs scripts/verify.sh --clean --app on his Mac before merge."]
+
+[[entry]]
+id = 4
+type = "story"
+title = "iOS parents choose a state"
+description = "The iOS add-student screen offers the supported states and sends the choice; Account's Students section shows each student's state."
+verify = "A parent adds a student in the simulator and the website's Students page shows that student as Illinois."
+covers = ["E01-REQ-14", "E01-REQ-15"]
+invariants = ["INV-3", "INV-4"]
+after = [3]
+hitl = true
+risk = "low"
+refine = true
+notes = ["iOS repo, stacked on iOS PR #1, which adds the add-student screen."]

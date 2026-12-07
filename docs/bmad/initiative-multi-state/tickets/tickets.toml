@@ -1,32 +1,25 @@
-# Epics of initiative-multi-state, in build order. One pull request per epic.
+# Epics of initiative-multi-state, in build order. Each epic ships a web pull request and an
+# iOS pull request together (John, 2026-12-07: "The changes need to move in lockstep").
 
 [[epic]]
 id = 1
 slug = "epic-state-rules"
 title = "State rules come from one rule set per state"
-description = "Each student has a state, and the dashboard, log, PDF and API read that state's rule set, with Illinois unchanged."
-covers = ["CAP-1"]
+description = "Each student has a state, and the dashboard, log, PDF, API and iOS app read that state's rule set, with Illinois unchanged."
+covers = ["CAP-1", "CAP-4"]
 
 [[epic]]
 id = 2
 slug = "epic-michigan"
 title = "Michigan families track and print their hours"
-description = "Michigan students see progress toward Michigan's requirements and print the Michigan supervised driving log."
-covers = ["CAP-2"]
+description = "Michigan students see progress toward Michigan's requirements on the web and in the iOS app, and print the Michigan supervised driving log."
+covers = ["CAP-2", "CAP-4"]
 after = [{ epic = 1, needs = "the per-student state and the rule-set contract" }]
 
 [[epic]]
 id = 3
 slug = "epic-state-neutral-site"
 title = "The website serves families in either state"
-description = "Public pages, metadata, the brand mark and project docs describe a tracker for Illinois and Michigan."
-covers = ["CAP-3"]
+description = "Public pages, metadata, the brand mark, the iOS login and the App Store listing describe a tracker for Illinois and Michigan."
+covers = ["CAP-3", "CAP-4"]
 after = [{ epic = 2, needs = "the Michigan rule set the FAQ reads" }]
-
-[[epic]]
-id = 4
-slug = "epic-ios-multi-state"
-title = "The iOS app follows each student's state"
-description = "The iOS app shows the student's requirements, form name and log columns from the server, and parents pick a state when adding a student."
-covers = ["CAP-4"]
-after = [{ epic = 2, needs = "the additive report fields and Michigan on the server" }, { epic = 3, needs = "the chosen brand mark" }]

@@ -2,7 +2,7 @@
 type: epic
 title: "Michigan families track and print their hours"
 parent: initiative-multi-state
-covers: [CAP-2]
+covers: [CAP-2, CAP-4]
 okrs: []
 invariants: [INV-1, INV-2, INV-5]
 sources:
@@ -20,7 +20,7 @@ risk: medium
 
 ## Description
 
-Adds Michigan's rule set on top of E01: 50 hours with 10 at night before the Level 2 road test, the Segment 2 checkpoint, Michigan's night definition as guidance, and a log in the layout of the official Michigan Supervised Driving Log. Web repository only.
+Adds Michigan's rule set on top of E01: 50 hours with 10 at night before the Level 2 road test, the Segment 2 checkpoint, Michigan's night definition as guidance, and a log in the layout of the official Michigan Supervised Driving Log. Ships as a web pull request (S1, S2) and an iOS pull request (S3), reviewed together.
 
 ## Outcome
 
@@ -43,6 +43,12 @@ A Michigan parent picks Michigan for their teen, sees progress toward Segment 2 
 - **E02-REQ-07 — Michigan log header:** The Michigan log shall show the form title, the teen's name and a blank line for the Level 1 license number.
 - **E02-REQ-08 — Michigan totals and sign-offs:** The Michigan log shall show day and night subtotals and blank parent sign-offs for Segment 2 and the skills test.
 - **E02-REQ-09 — Michigan sources:** The Michigan rule set shall cite MCL 257.310e, the Secretary of State pages and the log form, checked 2026-12-06.
+- **E02-REQ-10 — iOS form name:** The iOS report screen shall show the form name and reference from the report response.
+- **E02-REQ-11 — iOS log columns:** WHEN the report response includes log columns, the iOS report table shall draw those columns in order.
+- **E02-REQ-12 — iOS milestones:** WHEN the report response includes more than one milestone, the iOS dashboard shall show progress toward each milestone.
+- **E02-REQ-13 — iOS disclaimer:** The iOS trip preview disclaimer shall name the student's state.
+- **E02-REQ-15 — iOS night guidance:** WHEN a user logs a Michigan student's trip in the iOS app, the trip form shall show Michigan's night definition.
+- **E02-REQ-14 — iOS Michigan picker:** The iOS add-student picker shall offer Michigan.
 
 ## Story Coverage Matrix
 
@@ -50,6 +56,7 @@ A Michigan parent picks Michigan for their teen, sees progress toward Segment 2 
 | --- | --- | --- | --- | --- |
 | **S1** | Michigan rule set, state choice, multi-milestone dashboard, night guidance | E02-REQ-01, E02-REQ-02, E02-REQ-03, E02-REQ-04, E02-REQ-05, E02-REQ-09 | INV-1, INV-2, INV-5 | — |
 | **S2** | Michigan supervised driving log as HTML and PDF | E02-REQ-06, E02-REQ-07, E02-REQ-08 | INV-1, INV-2 | — |
+| **S3** | iOS shows Michigan's rules: form name, columns, milestones, disclaimer, night guidance, picker (iOS repo) | E02-REQ-10, E02-REQ-11, E02-REQ-12, E02-REQ-13, E02-REQ-14, E02-REQ-15 | INV-1, INV-2, INV-3 | — |
 
 ## Done when
 
@@ -57,6 +64,7 @@ A Michigan parent picks Michigan for their teen, sees progress toward Segment 2 
 - A Michigan test student's HTML log and PDF have Michigan's columns, header, subtotals and two blank sign-offs.
 - The Illinois fixtures from E01 still pass (INV-1).
 - `npm test`, `npm run test:e2e` and `npm run build` pass on the epic branch.
+- A Michigan test student shows Michigan's milestones, form name and seven columns in the iOS simulator, and `scripts/verify.sh --clean --app` passes on John's Mac.
 
 ## Boundaries
 
