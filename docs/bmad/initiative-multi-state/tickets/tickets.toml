@@ -23,3 +23,11 @@ title = "The website serves families in either state"
 description = "Public pages, metadata, the brand mark, the iOS login and the App Store listing describe a tracker for Illinois and Michigan."
 covers = ["CAP-3", "CAP-4"]
 after = [{ epic = 2, needs = "the Michigan rule set the FAQ reads" }]
+
+[[epic]]
+id = 4
+slug = "epic-usage-insights"
+title = "Novus shows how families use the app, without their personal data"
+description = "Novus by Pendo watches how families use the website and the iOS app, behind a privacy contract that sends no personal data and a parent-controlled family setting."
+covers = ["CAP-5"]
+after = [{ epic = 1, needs = "the student state that the usage metadata reports" }]

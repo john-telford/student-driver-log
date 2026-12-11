@@ -28,6 +28,7 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 | CAP-2 | Michigan: Michigan students track the 50/10-hour road-test requirement and the Segment 2 checkpoint, and print a Michigan supervised driving log. | E02 epic-michigan | — |
 | CAP-3 | State-neutral web: the public site, brand mark and docs serve families in either state. | E03 epic-state-neutral-site | — |
 | CAP-4 | iOS follows the student's state: progress, report table, form name and the add-student flow use the server's rule set. | E01, E02, E03 (an iOS story in each) | — |
+| CAP-5 | Usage insights: Novus by Pendo shows how families use the website and the iOS app, with no personal data sent and a family setting. | E04 epic-usage-insights | — |
 
 ## Invariants
 
@@ -37,6 +38,8 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 - **INV-4 — Every student has one state:** Every student account shall have exactly one supported state.
 - **INV-5 — Cited rules:** Each state rule set shall cite its official sources and the date the rules were checked.
 - **INV-6 — Existing students start in Illinois:** The state migration shall set every existing student's state to Illinois.
+- **INV-7 — No personal data to Pendo:** The app shall never send Pendo a name, an email, a database id, trip data, report contents or typed text.
+- **INV-8 — Parent controls the family:** IF a parent turns usage data off, THEN no account in that family shall send usage to Pendo.
 
 ## Done when
 
@@ -45,6 +48,7 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 - A Michigan student's log prints in the Michigan Supervised Driving Log layout, as HTML and PDF.
 - A search of `src/` finds no requirement literal or state name outside `src/lib/states/` and copy that names both states (INV-2).
 - The iOS app shows a Michigan student's requirements, form name and log columns from the server, and still works against a server without the new fields.
+- With usage data on, Pendo receives only hashed IDs, role, state and surface from the website and the iOS app; with it off, it receives nothing (INV-7, INV-8).
 
 ## Boundaries
 
@@ -75,3 +79,4 @@ A parent picks Illinois or Michigan for each student, and the dashboard, the pri
 - Source conflict: SOS pages (30 hours including 2 night) versus the Michigan log form (30 daytime and 2 night) for Segment 2; see research-state-rules.md.
 - Decision (John, 2026-12-07): "The changes need to move in lockstep." Epic 4 is folded into E01 to E03: each epic ships a web pull request and an iOS pull request (john-telford/student-driver-log-ios), reviewed together. The web pull request merges first, since a merge deploys and App Review tests the app against production.
 - Waits on iOS PR #1 because: every iOS story builds on its parent accounts (the add-student screen and the Students section). The iOS pull requests stack on PR #1's branch and retarget to main when it merges.
+- Decision: 2026-12-11 — Added E04, Novus by Pendo, to this plan at John's request through the dev channel ("Can you create a epic to add novus from pandemonium to the student driver app", corrected to Pendo). It is not a state feature; it shares this plan so the Monday report covers it.

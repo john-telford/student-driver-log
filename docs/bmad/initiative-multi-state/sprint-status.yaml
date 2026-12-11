@@ -5,10 +5,10 @@
 # States: backlog, ready-for-dev, in-progress, review, done, blocked.
 # refined: false means the story waits on John's story review.
 
-last_updated: 2026-12-07T04:35:59Z
+last_updated: 2026-12-11T19:25:20Z
 initiative: initiative-multi-state
 tracking_system: file-system
-stories_total: 10
+stories_total: 14
 
 development_status:
   # Epic 1: State rules as data (epic-state-rules), web + iOS PRs
@@ -29,3 +29,10 @@ development_status:
   3-1-public-pages-serve-both-states: backlog  # refined: true
   3-2-a-state-neutral-brand-mark: backlog  # refined: true
   3-3-ios-brand-mark-and-listing: backlog  # refined: true
+
+  # Epic 4: Novus usage insights (epic-usage-insights), web + iOS PRs
+  epic-4: backlog
+  4-1-john-connects-novus: backlog  # refined: false
+  4-2-parents-control-usage-data: backlog  # refined: false
+  4-3-pendo-records-website-usage: backlog  # refined: false
+  4-4-pendo-records-ios-usage: backlog  # refined: false
