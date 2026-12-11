@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `state` text DEFAULT 'IL' NOT NULL;

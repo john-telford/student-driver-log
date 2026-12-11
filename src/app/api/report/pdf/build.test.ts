@@ -15,8 +15,14 @@ const { renderToBufferMock } = vi.hoisted(() => ({
 }));
 vi.mock('@react-pdf/renderer', () => ({ renderToBuffer: renderToBufferMock }));
 vi.mock('./document', () => ({ ReportDocument: () => null }));
+vi.mock('@/services/report', async () => {
+  const { illinois } = await import('@/lib/states/illinois');
+  return { getStudentStateRules: vi.fn(async () => illinois) };
+});
 
 import { buildReportPdf } from './build';
+import { getStudentStateRules } from '@/services/report';
+import { illinois } from '@/lib/states/illinois';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -41,6 +47,16 @@ describe('buildReportPdf', () => {
     ]);
     expect(element.props.studentName).toBe('Jimmy');
     expect(element.props.parentName).toBe('John');
+  });
+
+  it("lays the log out as the student's state log form", async () => {
+    orderByMock.mockResolvedValue([]);
+
+    await buildReportPdf(5, 'Jimmy', null);
+
+    expect(getStudentStateRules).toHaveBeenCalledWith(5);
+    const element = renderToBufferMock.mock.calls[0][0] as { props: Record<string, unknown> };
+    expect(element.props.logForm).toBe(illinois.logForm);
   });
 
   it('derives the filename from studentName (lowercased, spaces to hyphens)', async () => {

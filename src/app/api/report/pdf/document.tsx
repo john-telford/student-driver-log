@@ -1,14 +1,6 @@
 import { Document, Page, View, Text, StyleSheet } from '@react-pdf/renderer';
-import type { Trip } from '@/db/schema';
-import { formatHMM } from '@/lib/utils';
-
-const locationLabels: Record<string, string> = {
-  highway: 'Highway', residential: 'Residential', rural: 'Rural',
-  urban: 'Urban', parking_lot: 'Parking Lot', race_track: 'Race Track',
-};
-const weatherLabels: Record<string, string> = {
-  clear: 'Clear', rain: 'Rain', snow: 'Snow', fog: 'Fog', ice: 'Ice',
-};
+import type { LogColumnKey, LogForm } from '@/lib/states/rules';
+import { logCellText, logTotalText, totalsLabelSpan, type LogRow } from '@/lib/log-cells';
 
 // Pantone 342 / FHWA guide-sign green — the brand colour used by the app
 // (#006B3C, same value as global-error.tsx and the PWA manifest) and by the
@@ -49,22 +41,29 @@ const s = StyleSheet.create({
   sigLabel: { fontSize: 6, color: '#555555' },
 });
 
-// Column definitions: [label, flex, align]
-const COLS: [string, number, 'left' | 'center'][] = [
-  ['Date',                  7,  'center'],
-  ['Location of Practice', 13,  'left'],
-  ['Weather Conditions',   10,  'left'],
-  ['Daytime',               6,  'center'],
-  ['Daytime Total',         7,  'center'],
-  ['Nighttime',             6,  'center'],
-  ['Nighttime Total',       8,  'center'],
-  ['Grand Total',           7,  'center'],
-  ['Initials',              5,  'center'],
-];
+// PDF styling per column key: numeric columns centred, running totals bold.
+// The columns themselves (order, titles, widths) come from the state log form.
+const columnStyle: Record<LogColumnKey, { center: boolean; bold: boolean }> = {
+  date:           { center: true,  bold: false },
+  location:       { center: false, bold: false },
+  weather:        { center: false, bold: false },
+  daytime:        { center: true,  bold: false },
+  daytimeTotal:   { center: true,  bold: true },
+  nighttime:      { center: true,  bold: false },
+  nighttimeTotal: { center: true,  bold: true },
+  grandTotal:     { center: true,  bold: true },
+  initials:       { center: false, bold: false },
+  lessonNo:       { center: true,  bold: false },
+  notes:          { center: false, bold: false },
+};
 
-type Row = Trip & { runningDay: number; runningNight: number; grandTotal: number };
+function cellTextStyle(key: LogColumnKey) {
+  const { center, bold } = columnStyle[key];
+  return [s.cellText, ...(center ? [s.cellCenter] : []), ...(bold ? [s.cellBold] : [])];
+}
 
 export function ReportDocument({
+  logForm,
   rows,
   studentName,
   parentName,
@@ -72,21 +71,26 @@ export function ReportDocument({
   totalNight,
   printedDate,
 }: {
-  rows: Row[];
+  logForm: LogForm;
+  rows: LogRow[];
   studentName: string | null;
   parentName: string | null;
   totalDay: number;
   totalNight: number;
   printedDate: string;
 }) {
+  const { columns } = logForm;
+  const labelSpan = totalsLabelSpan(columns.map((c) => c.key));
+  const labelFlex = columns.slice(0, labelSpan).reduce((total, c) => total + c.width, 0);
+
   return (
     <Document>
       <Page size="LETTER" orientation="landscape" style={s.page}>
 
         {/* Header */}
         <View style={s.headerCenter}>
-          <Text style={s.headerSub}>Illinois Secretary of State — DSD X 152.4</Text>
-          <Text style={s.headerTitle}>Behind-the-Wheel Driving Log</Text>
+          <Text style={s.headerSub}>{logForm.reference}</Text>
+          <Text style={s.headerTitle}>{logForm.title}</Text>
           <View style={s.headerMeta}>
             {studentName && <Text><Text style={s.headerLabel}>Student: </Text>{studentName}</Text>}
             {parentName  && <Text><Text style={s.headerLabel}>Parent/Guardian: </Text>{parentName}</Text>}
@@ -98,9 +102,9 @@ export function ReportDocument({
         <View style={s.table}>
           {/* Header row */}
           <View style={s.headerRow}>
-            {COLS.map(([label, flex]) => (
-              <View key={label} style={[s.cellHeader, { flex }]}>
-                <Text style={s.cellHeaderText}>{label.toUpperCase()}</Text>
+            {columns.map((col) => (
+              <View key={col.key} style={[s.cellHeader, { flex: col.width }]}>
+                <Text style={s.cellHeaderText}>{col.title.toUpperCase()}</Text>
               </View>
             ))}
           </View>
@@ -108,42 +112,47 @@ export function ReportDocument({
           {/* Data rows */}
           {rows.map((row, i) => (
             <View key={row.id} style={i % 2 === 1 ? s.rowAlt : s.row}>
-              <View style={[s.cell, { flex: COLS[0][1] }]}><Text style={[s.cellText, s.cellCenter]}>{row.tripDate}</Text></View>
-              <View style={[s.cell, { flex: COLS[1][1] }]}><Text style={s.cellText}>{locationLabels[row.locationType] ?? row.locationType}</Text></View>
-              <View style={[s.cell, { flex: COLS[2][1] }]}><Text style={s.cellText}>{weatherLabels[row.weather] ?? row.weather}</Text></View>
-              <View style={[s.cell, { flex: COLS[3][1] }]}><Text style={[s.cellText, s.cellCenter]}>{formatHMM(row.daytimeMinutes)}</Text></View>
-              <View style={[s.cell, { flex: COLS[4][1] }]}><Text style={[s.cellText, s.cellCenter, s.cellBold]}>{formatHMM(row.runningDay)}</Text></View>
-              <View style={[s.cell, { flex: COLS[5][1] }]}><Text style={[s.cellText, s.cellCenter]}>{formatHMM(row.nighttimeMinutes)}</Text></View>
-              <View style={[s.cell, { flex: COLS[6][1] }]}><Text style={[s.cellText, s.cellCenter, s.cellBold]}>{formatHMM(row.runningNight)}</Text></View>
-              <View style={[s.cell, { flex: COLS[7][1] }]}><Text style={[s.cellText, s.cellCenter, s.cellBold]}>{formatHMM(row.grandTotal)}</Text></View>
-              <View style={[s.cell, { flex: COLS[8][1] }]}><Text style={s.cellText}> </Text></View>
+              {columns.map((col) => {
+                const text = logCellText(col.key, row);
+                return (
+                  <View key={col.key} style={[s.cell, { flex: col.width }]}>
+                    {text
+                      ? <Text style={cellTextStyle(col.key)}>{text}</Text>
+                      : <Text style={s.cellText}> </Text>}
+                  </View>
+                );
+              })}
             </View>
           ))}
 
           {/* Totals row */}
           <View style={s.totalsRow}>
-            <View style={[s.cell, { flex: COLS[0][1] + COLS[1][1] + COLS[2][1] }]}>
-              <Text style={[s.cellText, s.cellBold, { textAlign: 'right' }]}>TOTALS</Text>
-            </View>
-            <View style={[s.cell, { flex: COLS[3][1] }]}><Text style={[s.cellText, s.cellCenter, s.cellBold]}>{formatHMM(totalDay)}</Text></View>
-            <View style={[s.cell, { flex: COLS[4][1] }]}><Text style={s.cellText}> </Text></View>
-            <View style={[s.cell, { flex: COLS[5][1] }]}><Text style={[s.cellText, s.cellCenter, s.cellBold]}>{formatHMM(totalNight)}</Text></View>
-            <View style={[s.cell, { flex: COLS[6][1] }]}><Text style={s.cellText}> </Text></View>
-            <View style={[s.cell, { flex: COLS[7][1] }]}><Text style={[s.cellText, s.cellCenter, s.cellBold]}>{formatHMM(totalDay + totalNight)}</Text></View>
-            <View style={[s.cell, { flex: COLS[8][1] }]}><Text style={s.cellText}> </Text></View>
+            {labelSpan > 0 && (
+              <View style={[s.cell, { flex: labelFlex }]}>
+                <Text style={[s.cellText, s.cellBold, { textAlign: 'right' }]}>TOTALS</Text>
+              </View>
+            )}
+            {columns.slice(labelSpan).map((col) => {
+              const total = logTotalText(col.key, totalDay, totalNight);
+              return (
+                <View key={col.key} style={[s.cell, { flex: col.width }]}>
+                  {total !== null
+                    ? <Text style={[s.cellText, s.cellCenter, s.cellBold]}>{total}</Text>
+                    : <Text style={s.cellText}> </Text>}
+                </View>
+              );
+            })}
           </View>
         </View>
 
         {/* Signature block */}
         <View style={s.sigRow}>
-          <View style={s.sigBlock}>
-            <View style={s.sigLine}><Text> </Text></View>
-            <Text style={s.sigLabel}>Student Signature</Text>
-          </View>
-          <View style={s.sigBlock}>
-            <View style={s.sigLine}><Text> </Text></View>
-            <Text style={s.sigLabel}>Parent / Guardian Signature</Text>
-          </View>
+          {logForm.signatures.map((label) => (
+            <View key={label} style={s.sigBlock}>
+              <View style={s.sigLine}><Text> </Text></View>
+              <Text style={s.sigLabel}>{label}</Text>
+            </View>
+          ))}
         </View>
 
       </Page>

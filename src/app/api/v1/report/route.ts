@@ -3,7 +3,8 @@ import { errorResponse } from '@/lib/api-error';
 import { preflight, withCors } from '@/lib/cors';
 import { getReport } from '@/services/report';
 
-// GET /api/v1/report — the caller's own totals + progress vs the IL requirements.
+// GET /api/v1/report — the student's totals + progress vs their state's rule set,
+// with the state's form and log columns (arch-multi-state AD-3, AD-5).
 export async function GET(request: Request): Promise<Response> {
   try {
     const caller = await requireApiUser(request);

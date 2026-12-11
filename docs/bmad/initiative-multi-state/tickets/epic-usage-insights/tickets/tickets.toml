@@ -1,0 +1,54 @@
+[[entry]]
+id = 1
+type = "spike"
+title = "John connects Novus and we confirm what it covers"
+description = "John signs up for Novus and connects the web repository; the findings record iOS coverage, privacy controls, terms, data region and retention."
+verify = "The epic's notes answer E04-REQ-02 to E04-REQ-04 with a source for each, and Novus shows the web repository as connected."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04"]
+invariants = ["INV-7"]
+hitl = true
+risk = "high"
+refine = true
+notes = ["John's step: sign up, accept Novus's terms, connect only john-telford/student-driver-log. Claude never signs up or grants repository access."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Parents control what usage data leaves the app"
+description = "A keyed-hash usage ID, an allowlist of metadata, a family setting with its default, the /api/v1 fields and the privacy policy, before any tracking code."
+verify = "Unit tests show the usage payload holds only hashes, role, state and surface, and the setting and API fields work for parents only."
+covers = ["E04-REQ-05", "E04-REQ-06", "E04-REQ-07", "E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-11", "E04-REQ-12", "E04-REQ-13"]
+invariants = ["INV-3", "INV-7", "INV-8"]
+context = ["docs/bmad/initiative-multi-state/arch-multi-state.md", "src/db/schema.ts", "src/app/(public)/privacy/page.tsx", "src/app/(app)/settings/page.tsx", "src/app/api/v1/me/route.ts"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pendo records how families use the website"
+description = "The Pendo web agent from Novus's pull request, started only with the usage contract, off when the family says no or the browser sends Global Privacy Control."
+verify = "The e2e suite signs in a seeded family and finds no name, email or note in any request to Pendo, and no Pendo request with usage data off."
+covers = ["E04-REQ-14", "E04-REQ-15", "E04-REQ-16", "E04-REQ-17", "E04-REQ-18", "E04-REQ-19", "E04-REQ-20"]
+invariants = ["INV-7", "INV-8"]
+context = ["docs/bmad/initiative-multi-state/arch-multi-state.md", "src/app/layout.tsx", "src/app/(app)/layout.tsx"]
+after = [1, 2]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Pendo records how families use the iOS app"
+description = "Pendo's iOS SDK, started from the usage fields in /api/v1/me with text and replay off, an Account setting for parents, and the App Store privacy disclosures."
+verify = "In the simulator a parent with usage data on starts a Pendo session with hashed IDs; with it off, or against an older server, none starts."
+covers = ["E04-REQ-21", "E04-REQ-22", "E04-REQ-23", "E04-REQ-24", "E04-REQ-25", "E04-REQ-26"]
+invariants = ["INV-3", "INV-7", "INV-8"]
+after = [1, 2]
+hitl = true
+risk = "high"
+refine = true
+notes = ["iOS repo. Needs John's yes to the Pendo SDK dependency; John adds the package in Xcode (no project.pbxproj hand edits) and runs scripts/verify.sh --clean --app."]

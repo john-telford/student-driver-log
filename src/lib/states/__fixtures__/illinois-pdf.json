@@ -1,0 +1,1849 @@
+{
+  "withTrips": {
+    "text": [
+      "Illinois Secretary of State — DSD X 152.4",
+      "Behind-the-Wheel Driving Log",
+      "Student: ",
+      "Avery Student",
+      "Parent/Guardian: ",
+      "Pat Parent",
+      "Printed: ",
+      "December 7, 2026",
+      "DATE",
+      "LOCATION OF PRACTICE",
+      "WEATHER CONDITIONS",
+      "DAYTIME",
+      "DAYTIME TOTAL",
+      "NIGHTTIME",
+      "NIGHTTIME TOTAL",
+      "GRAND TOTAL",
+      "INITIALS",
+      "2026-10-01",
+      "Parking Lot",
+      "Clear",
+      "1:30",
+      "1:30",
+      "0:00",
+      "0:00",
+      "1:30",
+      " ",
+      "2026-10-03",
+      "Highway",
+      "Rain",
+      "0:30",
+      "2:00",
+      "0:30",
+      "0:30",
+      "2:30",
+      " ",
+      "TOTALS",
+      "2:00",
+      " ",
+      "0:30",
+      " ",
+      "2:30",
+      " ",
+      " ",
+      "Student Signature",
+      " ",
+      "Parent / Guardian Signature"
+    ],
+    "tree": [
+      {
+        "type": "DOCUMENT",
+        "props": {},
+        "style": {},
+        "children": [
+          {
+            "type": "PAGE",
+            "props": {
+              "size": "LETTER",
+              "orientation": "landscape"
+            },
+            "style": {
+              "fontFamily": "Helvetica",
+              "fontSize": 7,
+              "padding": 32,
+              "backgroundColor": "#ffffff"
+            },
+            "children": [
+              {
+                "type": "VIEW",
+                "props": {},
+                "style": {
+                  "alignItems": "center",
+                  "marginBottom": 10
+                },
+                "children": [
+                  {
+                    "type": "TEXT",
+                    "props": {},
+                    "style": {
+                      "fontSize": 7,
+                      "color": "#555555",
+                      "marginBottom": 2
+                    },
+                    "children": [
+                      "Illinois Secretary of State — DSD X 152.4"
+                    ]
+                  },
+                  {
+                    "type": "TEXT",
+                    "props": {},
+                    "style": {
+                      "fontSize": 12,
+                      "fontFamily": "Helvetica-Bold",
+                      "marginBottom": 4
+                    },
+                    "children": [
+                      "Behind-the-Wheel Driving Log"
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "gap": 24,
+                      "fontSize": 7
+                    },
+                    "children": [
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {},
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "Student: "
+                            ]
+                          },
+                          "Avery Student"
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {},
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "Parent/Guardian: "
+                            ]
+                          },
+                          "Pat Parent"
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {},
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "Printed: "
+                            ]
+                          },
+                          "December 7, 2026"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "VIEW",
+                "props": {},
+                "style": {
+                  "width": "100%"
+                },
+                "children": [
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "backgroundColor": "#006B3C"
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "DATE"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 13
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "LOCATION OF PRACTICE"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 10
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "WEATHER CONDITIONS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "DAYTIME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "DAYTIME TOTAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "NIGHTTIME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 8
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "NIGHTTIME TOTAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "GRAND TOTAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 5
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "INITIALS"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row"
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "2026-10-01"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 13
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              "Parking Lot"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 10
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              "Clear"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "1:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "1:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "0:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 8
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "0:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "1:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 5
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "backgroundColor": "#e8f2eb"
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "2026-10-03"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 13
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              "Highway"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 10
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              "Rain"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "0:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "2:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "0:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 8
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "0:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "2:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 5
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "backgroundColor": "#d4e8da"
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 30
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "fontFamily": "Helvetica-Bold",
+                              "textAlign": "right"
+                            },
+                            "children": [
+                              "TOTALS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "2:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "0:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 8
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "2:30"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 5
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "VIEW",
+                "props": {},
+                "style": {
+                  "flexDirection": "row",
+                  "marginTop": 24,
+                  "gap": 40
+                },
+                "children": [
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flex": 1
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderBottom": "0.5px solid #333",
+                          "marginBottom": 3
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {},
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {
+                          "fontSize": 6,
+                          "color": "#555555"
+                        },
+                        "children": [
+                          "Student Signature"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flex": 1
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderBottom": "0.5px solid #333",
+                          "marginBottom": 3
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {},
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {
+                          "fontSize": 6,
+                          "color": "#555555"
+                        },
+                        "children": [
+                          "Parent / Guardian Signature"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "noTrips": {
+    "text": [
+      "Illinois Secretary of State — DSD X 152.4",
+      "Behind-the-Wheel Driving Log",
+      "Student: ",
+      "Blake Student",
+      "Printed: ",
+      "December 7, 2026",
+      "DATE",
+      "LOCATION OF PRACTICE",
+      "WEATHER CONDITIONS",
+      "DAYTIME",
+      "DAYTIME TOTAL",
+      "NIGHTTIME",
+      "NIGHTTIME TOTAL",
+      "GRAND TOTAL",
+      "INITIALS",
+      "TOTALS",
+      "0:00",
+      " ",
+      "0:00",
+      " ",
+      "0:00",
+      " ",
+      " ",
+      "Student Signature",
+      " ",
+      "Parent / Guardian Signature"
+    ],
+    "tree": [
+      {
+        "type": "DOCUMENT",
+        "props": {},
+        "style": {},
+        "children": [
+          {
+            "type": "PAGE",
+            "props": {
+              "size": "LETTER",
+              "orientation": "landscape"
+            },
+            "style": {
+              "fontFamily": "Helvetica",
+              "fontSize": 7,
+              "padding": 32,
+              "backgroundColor": "#ffffff"
+            },
+            "children": [
+              {
+                "type": "VIEW",
+                "props": {},
+                "style": {
+                  "alignItems": "center",
+                  "marginBottom": 10
+                },
+                "children": [
+                  {
+                    "type": "TEXT",
+                    "props": {},
+                    "style": {
+                      "fontSize": 7,
+                      "color": "#555555",
+                      "marginBottom": 2
+                    },
+                    "children": [
+                      "Illinois Secretary of State — DSD X 152.4"
+                    ]
+                  },
+                  {
+                    "type": "TEXT",
+                    "props": {},
+                    "style": {
+                      "fontSize": 12,
+                      "fontFamily": "Helvetica-Bold",
+                      "marginBottom": 4
+                    },
+                    "children": [
+                      "Behind-the-Wheel Driving Log"
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "gap": 24,
+                      "fontSize": 7
+                    },
+                    "children": [
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {},
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "Student: "
+                            ]
+                          },
+                          "Blake Student"
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {},
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "Printed: "
+                            ]
+                          },
+                          "December 7, 2026"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "VIEW",
+                "props": {},
+                "style": {
+                  "width": "100%"
+                },
+                "children": [
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "backgroundColor": "#006B3C"
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "DATE"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 13
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "LOCATION OF PRACTICE"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 10
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "WEATHER CONDITIONS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "DAYTIME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "DAYTIME TOTAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "NIGHTTIME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 8
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "NIGHTTIME TOTAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "GRAND TOTAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid rgba(255,255,255,0.4)",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "flex": 5
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#ffffff",
+                              "fontFamily": "Helvetica-Bold",
+                              "fontSize": 6,
+                              "textAlign": "center"
+                            },
+                            "children": [
+                              "INITIALS"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flexDirection": "row",
+                      "backgroundColor": "#d4e8da"
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 30
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "fontFamily": "Helvetica-Bold",
+                              "textAlign": "right"
+                            },
+                            "children": [
+                              "TOTALS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "0:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 6
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "0:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 8
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 7
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111",
+                              "textAlign": "center",
+                              "fontFamily": "Helvetica-Bold"
+                            },
+                            "children": [
+                              "0:00"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderRight": "0.5px solid #999",
+                          "borderBottom": "0.5px solid #999",
+                          "paddingHorizontal": 3,
+                          "paddingVertical": 3,
+                          "justifyContent": "center",
+                          "flex": 5
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {
+                              "color": "#111111"
+                            },
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "VIEW",
+                "props": {},
+                "style": {
+                  "flexDirection": "row",
+                  "marginTop": 24,
+                  "gap": 40
+                },
+                "children": [
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flex": 1
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderBottom": "0.5px solid #333",
+                          "marginBottom": 3
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {},
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {
+                          "fontSize": 6,
+                          "color": "#555555"
+                        },
+                        "children": [
+                          "Student Signature"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "VIEW",
+                    "props": {},
+                    "style": {
+                      "flex": 1
+                    },
+                    "children": [
+                      {
+                        "type": "VIEW",
+                        "props": {},
+                        "style": {
+                          "borderBottom": "0.5px solid #333",
+                          "marginBottom": 3
+                        },
+                        "children": [
+                          {
+                            "type": "TEXT",
+                            "props": {},
+                            "style": {},
+                            "children": [
+                              " "
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "TEXT",
+                        "props": {},
+                        "style": {
+                          "fontSize": 6,
+                          "color": "#555555"
+                        },
+                        "children": [
+                          "Parent / Guardian Signature"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

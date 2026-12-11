@@ -35,8 +35,9 @@ function get(token?: string, origin?: string): Request {
   return new Request('http://localhost:3000/api/v1/me', { headers });
 }
 
-const student = { id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student' };
-const parent = { id: 7, name: 'John', email: 'john@example.com', userType: 'parent' };
+// DB rows: every user row holds a state (the column default), parents included.
+const student = { id: 42, name: 'Jimmy', email: 'jimmy@example.com', userType: 'student', state: 'IL' };
+const parent = { id: 7, name: 'John', email: 'john@example.com', userType: 'parent', state: 'IL' };
 
 describe('GET /api/v1/me', () => {
   it('returns the caller identity for a student token', async () => {
@@ -56,10 +57,19 @@ describe('GET /api/v1/me', () => {
 
     const res = await GET(get(token));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual(parent);
+    // A parent has no state of its own: the API reports null (AD-1).
+    expect(await res.json()).toEqual({ ...parent, state: null });
   });
 
-  it('returns exactly { id, name, email, userType } and selects explicit columns only', async () => {
+  it("includes a student's state", async () => {
+    limitMock.mockResolvedValue([student]);
+    const token = await issueApiToken({ id: 42, userType: 'student', parentId: 7 });
+
+    const body = await (await GET(get(token))).json();
+    expect(body.state).toBe('IL');
+  });
+
+  it('returns exactly { id, name, email, userType, state } and selects explicit columns only', async () => {
     // Even if the DB layer over-returned, the handler must not add columns; and
     // the query itself must never ask for passwordHash.
     limitMock.mockResolvedValue([student]);
@@ -67,11 +77,12 @@ describe('GET /api/v1/me', () => {
 
     const res = await GET(get(token));
     const body = await res.json();
-    expect(Object.keys(body).sort()).toEqual(['email', 'id', 'name', 'userType']);
+    expect(Object.keys(body).sort()).toEqual(['email', 'id', 'name', 'state', 'userType']);
     expect(Object.keys(selectMock.mock.calls[0][0]).sort()).toEqual([
       'email',
       'id',
       'name',
+      'state',
       'userType',
     ]);
   });

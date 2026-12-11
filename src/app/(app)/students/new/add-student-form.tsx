@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import type { StateOption } from '@/lib/states/rules';
 import { addStudentAction, type AddStudentState } from './actions';
 
 const inputClass =
@@ -9,7 +10,7 @@ const inputClass =
 const labelClass = 'block text-xs font-bold uppercase tracking-wider text-foreground mb-1';
 const errorClass = 'mt-1 text-xs text-destructive';
 
-export default function AddStudentForm() {
+export default function AddStudentForm({ stateOptions }: { stateOptions: StateOption[] }) {
   const [state, action, pending] = useActionState<AddStudentState | undefined, FormData>(
     addStudentAction,
     undefined
@@ -53,6 +54,16 @@ export default function AddStudentForm() {
         />
         <p className="mt-1 text-[10px] text-muted-foreground">At least 8 characters. Not a common password, and not the student&apos;s name or email.</p>
         {state?.errors?.password && <p className={errorClass}>{state.errors.password}</p>}
+      </div>
+      <div>
+        <label htmlFor="studentState" className={labelClass}>State</label>
+        <select id="studentState" name="state" defaultValue="IL" className={inputClass}>
+          {stateOptions.map(({ code, name }) => (
+            <option key={code} value={code}>{name}</option>
+          ))}
+        </select>
+        <p className="mt-1 text-[10px] text-muted-foreground">The state that issued the student&apos;s permit. Its rules set the required hours and the log form.</p>
+        {state?.errors?.state && <p className={errorClass}>{state.errors.state}</p>}
       </div>
       {state?.errors?.form && <p className={errorClass}>{state.errors.form}</p>}
       <button
