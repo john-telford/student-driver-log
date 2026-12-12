@@ -4,6 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/sonner';
+import PendoInitialize from './pendo-initialize';
 
 // Overpass is the open-source recreation of Highway Gothic (FHWA Series E Modified)
 const overpass = Overpass({
@@ -52,6 +53,20 @@ export default function RootLayout({
       style={{ colorScheme: 'light' }}
     >
       <body className="min-h-full flex flex-col">
+        {/* Pendo install script. Next.js loads beforeInteractive scripts in the
+            document head, ahead of the app's own code. */}
+        <Script id="pendo-install" strategy="beforeInteractive">
+          {`
+(function(apiKey){
+    (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+    v=['initialize','identify','updateOptions','pageLoad','track', 'trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+    o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+    y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+apiKey+'/pendo.js';
+    z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+})('54d89464-9a11-41cd-86eb-a4ae38efdaa3');
+          `}
+        </Script>
+        <PendoInitialize />
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <>
             <Script

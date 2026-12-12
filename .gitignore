@@ -47,6 +47,10 @@ ci-build.db
 # vercel
 .vercel
 
+# Pendo build tracking: the generated build ID module and its private manifest
+/src/pendo-build.js
+/.pendo-build/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
