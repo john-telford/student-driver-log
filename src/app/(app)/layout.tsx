@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import AppNav from './app-nav';
+import PendoIdentify from './pendo-identify';
 
 export default async function AppLayout({
   children,
@@ -15,7 +16,14 @@ export default async function AppLayout({
   const session = await auth();
   if (!session?.user) redirect('/login');
 
-  const { id, name, userType } = session.user;
+  const { id, name, email, userType, parentId } = session.user;
+
+  // SQLite's current_timestamp is 'YYYY-MM-DD HH:MM:SS' in UTC; Pendo expects ISO 8601.
+  const [account] = await db
+    .select({ createdAt: users.createdAt })
+    .from(users)
+    .where(eq(users.id, Number(id)));
+  const createdAt = account ? `${account.createdAt.replace(' ', 'T')}Z` : null;
 
   let students: { id: number; name: string }[] = [];
   if (userType === 'parent') {
@@ -35,6 +43,14 @@ export default async function AppLayout({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <PendoIdentify
+        id={id}
+        email={email ?? null}
+        fullName={name ?? null}
+        userType={userType}
+        parentId={parentId}
+        createdAt={createdAt}
+      />
       <header className="bg-primary border-b-4 border-accent relative">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center gap-4">
           <Link

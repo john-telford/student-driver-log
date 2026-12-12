@@ -9,7 +9,14 @@ export default function DeleteAccountForm() {
   const [confirmText, setConfirmText] = useState('');
 
   return (
-    <form action={action} className="space-y-4">
+    <form
+      action={action}
+      // Deleting the account signs out, so end the Pendo session too.
+      onSubmit={() => {
+        if (confirmText === 'DELETE') pendo.clearSession?.();
+      }}
+      className="space-y-4"
+    >
       <div>
         <label
           htmlFor="confirm"
