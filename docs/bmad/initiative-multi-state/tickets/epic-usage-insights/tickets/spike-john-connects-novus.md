@@ -9,6 +9,7 @@ invariants: [INV-7]
 refined: false
 hitl: true
 risk: high
+status: in-review
 ---
 
 # John connects Novus and we confirm what it covers
@@ -40,3 +41,14 @@ John signs up for Novus, accepts its terms and connects only `john-telford/stude
 | E04-REQ-04 | Novus terms, Pendo data pages | Production use, region and retention, each with a source | Notes in the epic |
 
 Verify: the epic's notes answer E04-REQ-02 to E04-REQ-04 with a source for each, and John confirms the web repository is connected.
+
+## Findings (2026-12-12)
+
+| Requirement | Answer | Source |
+| --- | --- | --- |
+| E04-REQ-01 | Done. Novus is connected to the web repository only; it opened PR #105 there. | GitHub, 2026-12-12 |
+| E04-REQ-02 | No. Novus names no frameworks and never mentions iOS. Native iOS needs Pendo's iOS SDK, outside Novus. | Novus FAQ and home page |
+| E04-REQ-03 | Yes, all three. Text: excludeAllText in the agent config. IP and geolocation: one subscription setting. Replay: off until activated. John confirms the subscription's current state. | Pendo help articles |
+| E04-REQ-04 | Unclear on production use: beta is "for evaluation or testing purposes only". Region: US by default (PR #105 targets data.pendo.io). Retention: not public; deletion 30 days after termination. | Pendo Platform Terms 3(c), 12(d); Pendo global data hosting |
+
+PR #105 is not merged in this spike. It sends names, emails and database ids for parents and students, which INV-7 forbids.
