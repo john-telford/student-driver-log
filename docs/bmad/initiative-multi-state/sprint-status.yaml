@@ -5,7 +5,7 @@
 # States: backlog, ready-for-dev, in-progress, review, done, blocked.
 # refined: false means the story waits on John's story review.
 
-last_updated: 2026-12-12T21:01:46Z
+last_updated: 2026-12-12T21:06:42Z
 initiative: initiative-multi-state
 tracking_system: file-system
 stories_total: 14

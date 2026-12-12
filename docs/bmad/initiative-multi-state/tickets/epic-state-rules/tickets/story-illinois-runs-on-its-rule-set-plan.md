@@ -30,7 +30,7 @@ deferred:
       src/lib/states/illinois.test.ts (INV-2 scan)
     severity: low
   - summary: >-
-      Parents hold state IL in the database; AD-1 says NULL. Needs John's decision.
+      Parents hold state IL in the database. Decided (John, 2026-12-12): keep it on parents; AD-1 updated.
     evidence: |-
       A student-only backfill needs a hand-written UPDATE, which .claude/CLAUDE.md forbids. The API reports null for parents.
     location: >-

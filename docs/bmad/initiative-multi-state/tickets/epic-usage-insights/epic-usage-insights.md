@@ -41,10 +41,13 @@ John sees which screens families use and where they drop off, on the website and
 - **E04-REQ-07 — Allowed metadata:** The app shall send Pendo only the account role, the student's state and the surface, web or iOS, as metadata.
 - **E04-REQ-08 — Excluded data:** The app shall never send Pendo names, emails, trip dates, minutes, locations, weather, notes, report contents or typed text.
 - **E04-REQ-09 — Family setting:** WHEN a parent turns usage data on or off, the app shall save that choice for the whole family.
-- **E04-REQ-10 — Default:** IF a parent has not chosen, THEN the app shall share the parent's usage and none of their students' usage.
+- **E04-REQ-10 — Default:** IF a parent has not chosen, THEN the app shall share usage for every account in the family, students included.
 - **E04-REQ-11 — API fields:** The `GET /api/v1/me` response shall add `usageId`, `usageFamilyId` and `usageDataEnabled` for the signed-in account.
 - **E04-REQ-12 — API setting:** WHEN a parent sends `usageDataEnabled` to `PATCH /api/v1/account`, the API shall save the family's choice.
-- **E04-REQ-13 — Privacy policy:** The privacy policy shall name Pendo, list the data sent and excluded, describe the family setting and show a new date.
+- **E04-REQ-13 — Privacy policy:** The privacy policy shall name Pendo, list the data sent and excluded, describe the default and family setting, and show a new date.
+- **E04-REQ-27 — Signup notice:** WHEN a parent signs up on the website, the app shall show that usage data is on for the whole family, with the off switch.
+- **E04-REQ-28 — Existing families:** WHEN a parent who has not seen the notice signs in on the website, the app shall show the notice once and record it.
+- **E04-REQ-29 — Notice before sharing:** IF a family's parent has not seen the notice, THEN no account in that family shall send usage to Pendo.
 - **E04-REQ-14 — Reviewed install:** The Pendo web agent shall reach main only through a reviewed pull request that meets INV-7.
 - **E04-REQ-15 — Web start:** WHEN a signed-in page loads with usage data on, the website shall start Pendo with the usage ID, family ID and metadata.
 - **E04-REQ-16 — Web off:** IF usage data is off for the account or the browser sends Global Privacy Control, THEN the website shall not load Pendo.
@@ -52,21 +55,22 @@ John sees which screens families use and where they drop off, on the website and
 - **E04-REQ-18 — No replay or text:** The website shall run Pendo without session replay and without text capture.
 - **E04-REQ-19 — Payload test:** WHEN the e2e suite signs in a seeded family, no request to Pendo shall contain that family's names, emails or notes.
 - **E04-REQ-20 — Novus pull requests:** A Novus pull request shall merge only after John's review and green CI, like any other pull request.
-- **E04-REQ-21 — iOS SDK:** The iOS app shall add Pendo's iOS SDK through Swift Package Manager only after John approves the dependency.
+- **E04-REQ-21 — iOS SDK:** The iOS app shall add Pendo's iOS SDK through Swift Package Manager only after John confirms the website sends only allowed data.
 - **E04-REQ-22 — iOS start:** WHEN `GET /api/v1/me` reports usage data on, the iOS app shall start Pendo with the usage ID, family ID and metadata.
 - **E04-REQ-23 — iOS off:** IF `GET /api/v1/me` reports usage data off or omits it, THEN the iOS app shall not start Pendo.
 - **E04-REQ-24 — iOS no replay or text:** The iOS app shall run Pendo with text collection and session replay off.
 - **E04-REQ-25 — iOS setting:** WHEN a parent changes usage data in Account, the iOS app shall save it through the API and apply it at once.
 - **E04-REQ-26 — Store disclosures:** The iOS privacy manifest and App Store privacy answers shall list Pendo's product interaction data before release.
+- **E04-REQ-30 — iOS notice:** WHEN a parent creates an account or first signs in on iOS without seeing the notice, the iOS app shall show it and record it.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | John signs up and connects Novus to the web repository; the findings settle iOS coverage, privacy controls and terms (spike) | E04-REQ-01, E04-REQ-02, E04-REQ-03, E04-REQ-04 | INV-7 | — |
-| **S2** | Usage contract, family setting, API fields and privacy policy (web repo) | E04-REQ-05 to E04-REQ-13 | INV-3, INV-7, INV-8 | — |
+| **S2** | Usage contract, family setting, API fields and privacy policy (web repo) | E04-REQ-05 to E04-REQ-13, E04-REQ-27 to E04-REQ-29 | INV-3, INV-7, INV-8 | — |
 | **S3** | Pendo web agent from Novus's pull request, held to the contract, with a payload test (web repo) | E04-REQ-14 to E04-REQ-20 | INV-7, INV-8 | — |
-| **S4** | Pendo iOS SDK, the Account setting and the App Store disclosures (iOS repo) | E04-REQ-21 to E04-REQ-26 | INV-3, INV-7, INV-8 | — |
+| **S4** | Pendo iOS SDK, the Account setting and the App Store disclosures (iOS repo) | E04-REQ-21 to E04-REQ-26, E04-REQ-30 | INV-3, INV-7, INV-8 | — |
 
 ## Done when
 
@@ -100,8 +104,6 @@ John sees which screens families use and where they drop off, on the website and
 - Finding (Pendo iOS SDK docs): a native iOS SDK exists, through Swift Package Manager, with SwiftUI support and a switch to turn off text collection. It lists Swift 5.7 or later; Swift 6 support is not stated.
 - Finding (Pendo legal pages): the customer must get end-user consent. Section 2.4 of Pendo's 2022 services agreement says free or beta access "will not be used for production use". S1 checks Novus's own terms.
 - Finding (Pendo privacy policy): Pendo's own service "is not intended for use by anyone under 18". That policy covers Pendo's own users, not customers' end users; S1 asks Pendo.
-- Assumption: Google Analytics 4 stays on the website until John decides to remove it.
-- Decision needed (John): the default in E04-REQ-10 (parents shared, students only if the parent turns it on) is the plan's pick.
 - Request (John via the dev channel, 2026-12-12): "Ok. It's setup on my repo." then "Pick up the Novus epic". Spike S1 picked up; build stories wait on John's story review and his four decisions.
 - Finding S1 (GitHub, 2026-12-12): Novus is connected to john-telford/student-driver-log only. It opened PR #105 (branch novus/install-pendo) on 2026-12-12; the iOS repository has no Novus branch or pull request.
 - Finding S1 (PR #105 review, head 2c9309c): it breaks INV-7. pendo.identify sends the database id, email, full name, parent id and account creation date of every signed-in parent and student. The agent loads on every page, with no family setting and no Global Privacy Control check, and text capture is not turned off. It also registers each build with Pendo from npm run build. It is mergeable with green CI; merging it would send real teen data to Pendo from production. Decision: do not merge; stories 2 and 3 replace its identify call and keep its install, build ID and reset-token URL transform.
@@ -111,4 +113,7 @@ John sees which screens families use and where they drop off, on the website and
 - Finding S1 (Pendo Platform Terms, 23 Feb 2026, section 3(c)): beta services are "for evaluation or testing purposes only", as-is and can end without notice. The terms neither name Novus nor say whether beta use in production is allowed; section 11(b)(i) puts end-user consent on the customer; minors are not addressed.
 - Finding S1 (Pendo global data hosting): Pendo hosts in the US by default, with separate EU, Japan and Australia environments. PR #105 sends data to data.pendo.io, which reads as the US environment (inferred; Pendo's page names no host names). Retention while subscribed is not stated publicly; after termination Pendo deletes customer data 30 days on (terms section 12(d)).
 - Open for John (S1): confirm in Pendo that IP and geolocation collection is off and Session Replay is not activated; say whether he accepts beta terms that read "testing purposes only" for a production app used by teens, or asks Pendo first.
-- Decision needed (John): adding Pendo's iOS SDK ends the app's "no analytics and no tracking" statement and changes its App Store privacy answers.
+- Decision (John, 2026-12-12, via the dev channel): "Everyone on by default", teens included, with the parent's family off switch. A clear notice at parent signup covers the whole family, and the privacy policy is updated, to meet Pendo's notice and consent terms. Hashed IDs only; nothing from PR #105's names, emails or ids. E04-REQ-10, E04-REQ-13 and E04-REQ-27 to E04-REQ-30 carry it; families who never saw the notice share nothing until they do.
+- Decision (John, 2026-12-12): Pendo's iOS SDK comes "After web proves clean". S4 starts after S3 ships and John confirms the website sends only allowed data (E04-REQ-21). It ends the iOS app's "no analytics and no tracking" statement and changes its App Store privacy answers.
+- Decision (John, 2026-12-12): "Yes, run it live". Novus's beta runs on the production app despite the "evaluation or testing purposes only" wording; John knows the beta's no-public-discussion clause.
+- Decision (John, 2026-12-12): "Keep GA". Google Analytics 4 stays on the website beside Pendo; the privacy policy names both.
