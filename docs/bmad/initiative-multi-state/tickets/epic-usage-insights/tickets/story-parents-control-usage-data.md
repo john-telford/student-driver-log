@@ -17,6 +17,7 @@ after: [1]
 refined: false
 hitl: false
 risk: high
+status: in-review
 ---
 
 # Parents control what usage data leaves the app
@@ -62,3 +63,16 @@ The privacy contract, built before any tracking code. `src/lib/usage.ts` derives
 | INV-3 | Existing `/api/v1` fixtures | Every existing field unchanged | Vitest |
 
 Verify: `npm test` and `npm run build` pass, and the payload test proves only the five allowed keys.
+
+## Build notes (2026-12-13, branch feat/usage-data-family-setting)
+
+- John's "Build it" (2026-12-13) started this story; it ships in its own web pull request, stacked on #104 and Novus's #105.
+- Schema: nullable `users.usage_data` (`on`/`off`) and `users.usage_notice_at` on the parent row, generated migration `0003_green_polaris` (two ADD COLUMN, additive).
+- Signup notice: the register form shows the notice with a "Share usage data for my family" box, checked by default; registering records the notice and the choice.
+- Existing parents: a notice with "Keep it on" and "Turn it off" shows on every signed-in page until the parent answers; the answer is the record. Students never see it.
+- Settings: a Usage Data section shows on or off for the family and one button to switch it.
+- API: `GET /api/v1/me` adds `usageId`, `usageFamilyId`, `usageDataEnabled`; `PATCH /api/v1/account` takes `usageDataEnabled` and `usageNoticeSeen` from parents, 403 for students. `usageDataEnabled` is the family's effective setting (left on and notice seen); the ids stay null until the master switch is on and `USAGE_ID_SECRET` is set.
+- A parent who registers in the iOS app has no notice recorded, so the family shares nothing until S4 adds the iOS notice.
+- Web payload stays hashed ids, role and surface (John's "Strip it down" on #105); the student's state is not sent. Adding it is S3's call.
+- `USAGE_NOTICE_LIVE` stays false and `USAGE_ID_SECRET` stays unset: John decides both after review. Nothing is sent from this pull request.
+
