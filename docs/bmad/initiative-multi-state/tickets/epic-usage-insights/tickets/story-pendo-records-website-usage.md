@@ -14,6 +14,7 @@ after: [1, 2]
 refined: false
 hitl: false
 risk: high
+status: in-progress
 ---
 
 # Pendo records how families use the website
