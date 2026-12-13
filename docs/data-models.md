@@ -31,6 +31,7 @@ Stores both parent and student accounts in a single self-referential table.
 | `name` | TEXT | NOT NULL | Display name |
 | `user_type` | TEXT (enum) | NOT NULL | `parent` or `student` |
 | `parent_id` | INTEGER | FK → users.id, ON DELETE CASCADE, nullable | `null` for parent accounts; set to parent's id for students |
+| `state` | TEXT (enum) | NOT NULL, default `'IL'` | The student's state, which picks their rule set. Parents also hold the default; the API reports `null` for them |
 | `created_at` | TEXT | NOT NULL, DEFAULT current_timestamp | ISO-like string |
 
 **Relationships**:
@@ -99,14 +100,13 @@ All enums are defined as TypeScript `as const` arrays and passed to `sqliteTable
 
 ---
 
-## Illinois Requirements (domain logic)
+## State requirements (domain logic)
 
-| Requirement | Constant | Value |
-|---|---|---|
-| Total hours required | `TOTAL_REQUIRED_MIN` | 3000 min (50 h) |
-| Night hours required | `NIGHT_REQUIRED_MIN` | 600 min (10 h) |
+Each state's requirements, driving log layout and sources live in one rule set under [src/lib/states/](../src/lib/states/) (`illinois.ts` today). A student's `users.state` picks the rule set; `getReport` in [src/services/report.ts](../src/services/report.ts) computes progress against each milestone.
 
-These constants live in [src/app/(app)/dashboard/page.tsx](../src/app/(app)/dashboard/page.tsx) and are used to compute progress bar percentages.
+| State | Milestone | Total | Night |
+|---|---|---|---|
+| Illinois | Driver's license | 3000 min (50 h) | 600 min (10 h) |
 
 Minutes are stored as integers and formatted as `H:MM` everywhere in the UI.
 

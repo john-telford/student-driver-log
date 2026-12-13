@@ -1,0 +1,60 @@
+{
+  "parentWithTrips": {
+    "markup": "<div class=\"report-container\"><div class=\"mb-6 text-center print:mb-4\"><p class=\"text-xs font-bold uppercase tracking-widest text-muted-foreground print:text-black\">Illinois Secretary of State — DSD X 152.4</p><h2 class=\"text-lg font-black uppercase tracking-wide mt-1 text-foreground print:text-black\">Behind-the-Wheel Driving Log</h2><div class=\"mt-3 flex justify-center gap-8 text-sm print:gap-6\"><span><span class=\"font-semibold\">Student:</span> Avery Student</span><span><span class=\"font-semibold\">Parent/Guardian:</span> Pat Parent</span><span><span class=\"font-semibold\">Printed:</span> December 7, 2026</span></div></div><div class=\"overflow-x-auto\"><table class=\"w-full border-collapse text-xs\"><thead><tr class=\"bg-primary text-white print:bg-black print:text-white\"><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Date</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Location of Practice</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Weather Conditions</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Daytime</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Daytime Total</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Nighttime</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Nighttime Total</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Grand Total</th><th class=\"border border-primary/30 px-2 py-2 text-center font-bold uppercase tracking-wider print:border-black\">Initials</th></tr></thead><tbody><tr class=\"\"><td class=\"border border-border px-2 py-1.5 text-center tabular-nums print:border-black\">2026-10-01</td><td class=\"border border-border px-2 py-1.5 print:border-black\">Parking Lot</td><td class=\"border border-border px-2 py-1.5 print:border-black\">Clear</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums print:border-black\">1:30</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums font-semibold print:border-black\">1:30</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums print:border-black\">0:00</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums font-semibold print:border-black\">0:00</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums font-bold print:border-black\">1:30</td><td class=\"border border-border px-2 py-1.5 print:border-black\"> </td></tr><tr class=\"bg-muted/30\"><td class=\"border border-border px-2 py-1.5 text-center tabular-nums print:border-black\">2026-10-03</td><td class=\"border border-border px-2 py-1.5 print:border-black\">Highway</td><td class=\"border border-border px-2 py-1.5 print:border-black\">Rain</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums print:border-black\">0:30</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums font-semibold print:border-black\">2:00</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums print:border-black\">0:30</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums font-semibold print:border-black\">0:30</td><td class=\"border border-border px-2 py-1.5 text-center tabular-nums font-bold print:border-black\">2:30</td><td class=\"border border-border px-2 py-1.5 print:border-black\"> </td></tr><tr class=\"bg-primary/10 font-bold print:bg-transparent\"><td colSpan=\"3\" class=\"border border-border px-2 py-2 text-right uppercase tracking-wider text-xs print:border-black\">Totals</td><td class=\"border border-border px-2 py-2 text-center tabular-nums print:border-black\">2:00</td><td class=\"border border-border px-2 py-2 text-center print:border-black\"></td><td class=\"border border-border px-2 py-2 text-center tabular-nums print:border-black\">0:30</td><td class=\"border border-border px-2 py-2 text-center print:border-black\"></td><td class=\"border border-border px-2 py-2 text-center tabular-nums print:border-black\">2:30</td><td class=\"border border-border px-2 py-2 print:border-black\"></td></tr></tbody></table></div><div class=\"mt-8 grid grid-cols-2 gap-8 text-sm print:mt-6\"><div><div class=\"border-b border-foreground/40 pb-1 print:border-black\"> </div><p class=\"mt-1 text-xs text-muted-foreground uppercase tracking-wider print:text-black\">Student Signature</p></div><div><div class=\"border-b border-foreground/40 pb-1 print:border-black\"> </div><p class=\"mt-1 text-xs text-muted-foreground uppercase tracking-wider print:text-black\">Parent / Guardian Signature</p></div></div></div>",
+    "text": [
+      "Illinois Secretary of State — DSD X 152.4",
+      "Behind-the-Wheel Driving Log",
+      "Student:",
+      "Avery Student",
+      "Parent/Guardian:",
+      "Pat Parent",
+      "Printed:",
+      "December 7, 2026",
+      "Date",
+      "Location of Practice",
+      "Weather Conditions",
+      "Daytime",
+      "Daytime Total",
+      "Nighttime",
+      "Nighttime Total",
+      "Grand Total",
+      "Initials",
+      "2026-10-01",
+      "Parking Lot",
+      "Clear",
+      "1:30",
+      "1:30",
+      "0:00",
+      "0:00",
+      "1:30",
+      "2026-10-03",
+      "Highway",
+      "Rain",
+      "0:30",
+      "2:00",
+      "0:30",
+      "0:30",
+      "2:30",
+      "Totals",
+      "2:00",
+      "0:30",
+      "2:30",
+      "Student Signature",
+      "Parent / Guardian Signature"
+    ]
+  },
+  "studentNoTrips": {
+    "markup": "<div class=\"report-container\"><div class=\"mb-6 text-center print:mb-4\"><p class=\"text-xs font-bold uppercase tracking-widest text-muted-foreground print:text-black\">Illinois Secretary of State — DSD X 152.4</p><h2 class=\"text-lg font-black uppercase tracking-wide mt-1 text-foreground print:text-black\">Behind-the-Wheel Driving Log</h2><div class=\"mt-3 flex justify-center gap-8 text-sm print:gap-6\"><span><span class=\"font-semibold\">Student:</span> Blake Student</span><span><span class=\"font-semibold\">Printed:</span> December 7, 2026</span></div></div><p class=\"text-center text-sm text-muted-foreground py-8 print:hidden\">No trips logged yet.</p><div class=\"mt-8 grid grid-cols-2 gap-8 text-sm print:mt-6\"><div><div class=\"border-b border-foreground/40 pb-1 print:border-black\"> </div><p class=\"mt-1 text-xs text-muted-foreground uppercase tracking-wider print:text-black\">Student Signature</p></div><div><div class=\"border-b border-foreground/40 pb-1 print:border-black\"> </div><p class=\"mt-1 text-xs text-muted-foreground uppercase tracking-wider print:text-black\">Parent / Guardian Signature</p></div></div></div>",
+    "text": [
+      "Illinois Secretary of State — DSD X 152.4",
+      "Behind-the-Wheel Driving Log",
+      "Student:",
+      "Blake Student",
+      "Printed:",
+      "December 7, 2026",
+      "No trips logged yet.",
+      "Student Signature",
+      "Parent / Guardian Signature"
+    ]
+  }
+}

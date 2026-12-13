@@ -3,14 +3,11 @@ import { db } from '@/db';
 import { users, trips, type UserType } from '@/db/schema';
 import { eq, and, desc } from 'drizzle-orm';
 import Link from 'next/link';
+import { Fragment, type ReactNode } from 'react';
 import { resolveSelectedStudentId } from '../actions';
 import { formatHMM } from '@/lib/utils';
 import { getReport } from '@/services/report';
-
-const locationLabels: Record<string, string> = {
-  highway: 'Highway', residential: 'Residential', rural: 'Rural',
-  urban: 'Urban', parking_lot: 'Parking Lot', race_track: 'Race Track',
-};
+import { locationLabels } from '@/lib/log-cells';
 
 function formatMinutes(min: number): string {
   if (min === 0) return '—';
@@ -29,6 +26,48 @@ function remainingHours(current: number, required: number): string {
   if (h === 0) return `${m}m left`;
   if (m === 0) return `${h}h left`;
   return `${h}h ${m}m left`;
+}
+
+// Whole hours as a label number ("50"); a requirement is set in minutes.
+function hours(min: number): string {
+  return String(min / 60);
+}
+
+function RequirementBar({
+  label,
+  current,
+  required,
+  percent,
+  barClassName,
+  tooltip,
+}: {
+  label: string;
+  current: number;
+  required: number;
+  percent: number;
+  barClassName: string;
+  tooltip: ReactNode;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-baseline justify-between">
+        <p className="text-xs font-bold uppercase tracking-wider text-foreground">{label}</p>
+        <p className="text-xs text-muted-foreground">{remainingHours(current, required)}</p>
+      </div>
+      <div className="relative group">
+        <div className="h-4 w-full rounded-full bg-muted overflow-hidden">
+          <div
+            className={`h-full rounded-full ${barClassName} transition-all`}
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+        <div className="pointer-events-none absolute left-0 -top-8 hidden group-hover:block rounded bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md whitespace-nowrap">
+          {tooltip}
+        </div>
+      </div>
+      <p className="text-xs text-muted-foreground text-right">{percent}% of {formatHMM(required)}</p>
+    </div>
+  );
 }
 
 export default async function DashboardPage() {
@@ -87,6 +126,9 @@ export default async function DashboardPage() {
           <h2 className="text-sm font-black uppercase tracking-wide text-foreground">
             Progress{selectedStudentName ? ` — ${selectedStudentName}` : ''}
           </h2>
+          {/* The student's state, from the rule set. -mt-5 pulls it up under the
+              heading against the card's space-y-6, so the card gains only this line. */}
+          <p className="-mt-5 text-xs text-muted-foreground">{report.stateName} requirements</p>
 
           {/* Stat row */}
           <div className="grid grid-cols-3 gap-4">
@@ -102,45 +144,27 @@ export default async function DashboardPage() {
             ))}
           </div>
 
-          {/* 50-hour progress */}
-          <div className="space-y-1.5">
-            <div className="flex items-baseline justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-foreground">50-Hour Requirement</p>
-              <p className="text-xs text-muted-foreground">{remainingHours(report.totalMinutes, report.totalRequiredMinutes)}</p>
-            </div>
-            <div className="relative group">
-              <div className="h-4 w-full rounded-full bg-muted overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${report.totalPercent}%` }}
-                />
-              </div>
-              <div className="pointer-events-none absolute left-0 -top-8 hidden group-hover:block rounded bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md whitespace-nowrap">
-                {formatHMM(report.totalMinutes)} total ({formatHMM(report.daytimeMinutes)} day + {formatHMM(report.nighttimeMinutes)} night)
-              </div>
-            </div>
-            <p className="text-xs text-muted-foreground text-right">{report.totalPercent}% of 50:00</p>
-          </div>
-
-          {/* 10-hour night progress */}
-          <div className="space-y-1.5">
-            <div className="flex items-baseline justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-foreground">10-Hour Night Requirement</p>
-              <p className="text-xs text-muted-foreground">{remainingHours(report.nighttimeMinutes, report.nightRequiredMinutes)}</p>
-            </div>
-            <div className="relative group">
-              <div className="h-4 w-full rounded-full bg-muted overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-accent transition-all"
-                  style={{ width: `${report.nightPercent}%` }}
-                />
-              </div>
-              <div className="pointer-events-none absolute left-0 -top-8 hidden group-hover:block rounded bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md whitespace-nowrap">
-                {formatHMM(report.nighttimeMinutes)} nighttime
-              </div>
-            </div>
-            <p className="text-xs text-muted-foreground text-right">{report.nightPercent}% of 10:00</p>
-          </div>
+          {/* Progress toward each requirement in the student's state rule set */}
+          {report.milestones.map((m) => (
+            <Fragment key={m.id}>
+              <RequirementBar
+                label={`${hours(m.totalRequiredMinutes)}-Hour Requirement`}
+                current={report.totalMinutes}
+                required={m.totalRequiredMinutes}
+                percent={m.totalPercent}
+                barClassName="bg-primary"
+                tooltip={<>{formatHMM(report.totalMinutes)} total ({formatHMM(report.daytimeMinutes)} day + {formatHMM(report.nighttimeMinutes)} night)</>}
+              />
+              <RequirementBar
+                label={`${hours(m.nightRequiredMinutes)}-Hour Night Requirement`}
+                current={report.nighttimeMinutes}
+                required={m.nightRequiredMinutes}
+                percent={m.nightPercent}
+                barClassName="bg-accent"
+                tooltip={<>{formatHMM(report.nighttimeMinutes)} nighttime</>}
+              />
+            </Fragment>
+          ))}
         </div>
       ) : (
         <div className="rounded border border-border bg-card p-6 text-center text-sm text-muted-foreground">

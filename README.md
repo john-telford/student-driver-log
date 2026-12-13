@@ -118,7 +118,7 @@ Set these in `.env.local` (all config is env-based; nothing is committed):
 
 `/api/v1` is a small Bearer-authenticated surface for the native iOS client. Exchange
 credentials for a token at `POST /api/v1/auth/token`, then send `Authorization: Bearer <jwt>`.
-Endpoints cover the caller's identity (`GET /api/v1/me` → `{ id, name, email, userType }`, valid for
+Endpoints cover the caller's identity (`GET /api/v1/me` → `{ id, name, email, userType, state }`, where `state` is the student's two-letter state code and `null` for a parent, valid for
 student and parent tokens), trips (list/create/update/delete), the progress report, and PDF export. The
 full contract lives with the route handlers in [src/app/api/v1/](src/app/api/v1/).
 
@@ -127,7 +127,7 @@ full contract lives with the route handlers in [src/app/api/v1/](src/app/api/v1/
 
 ## Data model
 
-**users** — `id, email, password_hash, name, user_type (parent|student), parent_id, created_at`
+**users** — `id, email, password_hash, name, user_type (parent|student), parent_id, state, created_at`
 **trips** — `id, student_id, created_by, trip_date, location_type, weather, daytime_minutes, nighttime_minutes, notes, created_at`
 
 - `location_type`: `highway`, `residential`, `rural`, `urban`, `parking_lot`, `race_track`

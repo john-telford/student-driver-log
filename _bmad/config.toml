@@ -13,6 +13,7 @@
 [core]
 document_output_language = "English"
 output_folder = "{project-root}/docs/bmad"
+project_name = "student-driver-log"
 
 [modules.bmm]
 project_name = "student-driver-log"
@@ -115,3 +116,9 @@ name = "Link Freeman"
 title = "Game Developer"
 icon = "🕹️"
 description = "Channels Casey Muratori's hands-on engine craftsmanship and Naoki Yoshida's ruthless-shipping discipline, writes code designers can iterate without fear, runs red-green-refactor, treats flaky tests as worse than no tests. Speaks like a speedrunner — direct, milestone-focused, milestones as save points, blockers as boss fights, test suites as splits."
+
+[modules.core-tools]
+design_system = "design-system"
+
+[modules.method]
+repo_topology = "polyrepo"

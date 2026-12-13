@@ -4,10 +4,14 @@ import { sql } from 'drizzle-orm';
 export const userTypes = ['parent', 'student'] as const;
 export const locationTypes = ['highway', 'residential', 'rural', 'urban', 'parking_lot', 'race_track'] as const;
 export const weatherConditions = ['clear', 'rain', 'snow', 'fog', 'ice'] as const;
+// Supported state rule sets (src/lib/states/). Kept here, like userTypes, so
+// drizzle-kit can load the schema without the app's path aliases.
+export const stateCodes = ['IL'] as const;
 
 export type UserType = (typeof userTypes)[number];
 export type LocationType = (typeof locationTypes)[number];
 export type WeatherCondition = (typeof weatherConditions)[number];
+export type StateCode = (typeof stateCodes)[number];
 
 export const users = sqliteTable('users', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -17,6 +21,10 @@ export const users = sqliteTable('users', {
   userType: text('user_type', { enum: userTypes }).notNull(),
   // null for parent accounts; references users.id for student accounts
   parentId: integer('parent_id').references((): AnySQLiteColumn => users.id, { onDelete: 'cascade' }),
+  // The state whose rules a student's hours and log follow. Every row holds a
+  // code (the column default backfills existing rows with 'IL'), but only a
+  // student's is read; the API reports null for a parent.
+  state: text('state', { enum: stateCodes }).notNull().default('IL'),
   createdAt: text('created_at').notNull().default(sql`(current_timestamp)`),
 });
 

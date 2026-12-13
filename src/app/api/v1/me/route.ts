@@ -3,7 +3,8 @@ import { errorResponse } from '@/lib/api-error';
 import { preflight, withCors } from '@/lib/cors';
 import { getUserProfile } from '@/services/users';
 
-// GET /api/v1/me — the caller's own identity ({ id, name, email, userType }).
+// GET /api/v1/me — the caller's own identity ({ id, name, email, userType, state };
+// state is null for a parent).
 // Deliberately does NOT call resolveApiStudentId: it returns only the caller's
 // own row, so it is safe for parent tokens too (parents are rejected on the
 // data routes, which lets a client show "parents aren't supported yet").
