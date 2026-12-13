@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { usageHash, usageVisitor, familyUsage, USAGE_NOTICE_LIVE, type FamilyUsage } from './usage';
+import {
+  familyUsageFrom,
+  usageApiFields,
+  usageHash,
+  usageVisitor,
+  USAGE_NOTICE_LIVE,
+  type FamilyUsage,
+} from './usage';
 
 const SECRET = 'test-only-usage-secret';
 const ON_AND_SEEN: FamilyUsage = { usageOn: true, noticeSeen: true };
@@ -70,11 +77,64 @@ describe('usageVisitor', () => {
   });
 });
 
+describe('familyUsageFrom', () => {
+  it('counts a parent who has not chosen as on (John: everyone on by default)', () => {
+    expect(familyUsageFrom({ usageData: null, usageNoticeAt: '2026-12-13T00:00:00.000Z' })).toEqual({
+      usageOn: true,
+      noticeSeen: true,
+    });
+  });
+
+  it('reads off, and a missing notice', () => {
+    expect(familyUsageFrom({ usageData: 'off', usageNoticeAt: null })).toEqual({
+      usageOn: false,
+      noticeSeen: false,
+    });
+    expect(familyUsageFrom({ usageData: 'on', usageNoticeAt: null }).noticeSeen).toBe(false);
+  });
+
+  it('shares nothing for a missing parent row', () => {
+    expect(familyUsageFrom(undefined)).toEqual({ usageOn: false, noticeSeen: false });
+  });
+});
+
+describe('usageApiFields (GET /api/v1/me)', () => {
+  it('reports the ids and the setting when the app may send', () => {
+    expect(usageApiFields(student, ON_AND_SEEN, { live: true, secret: SECRET })).toEqual({
+      usageId: usageHash('account', 12, SECRET),
+      usageFamilyId: usageHash('family', 7, SECRET),
+      usageDataEnabled: true,
+    });
+  });
+
+  it('is disabled for every account in a family whose parent has not seen the notice', () => {
+    const unseen = { usageOn: true, noticeSeen: false };
+    for (const account of [parent, student]) {
+      expect(usageApiFields(account, unseen, { live: true, secret: SECRET })).toEqual({
+        usageId: null,
+        usageFamilyId: null,
+        usageDataEnabled: false,
+      });
+    }
+  });
+
+  it('is disabled for a family that turned usage off', () => {
+    expect(usageApiFields(parent, { usageOn: false, noticeSeen: true }, { live: true, secret: SECRET }).usageDataEnabled).toBe(false);
+  });
+
+  it('keeps the family setting but gives no ids while the master switch is off', () => {
+    expect(usageApiFields(parent, ON_AND_SEEN, { live: false, secret: SECRET })).toEqual({
+      usageId: null,
+      usageFamilyId: null,
+      usageDataEnabled: true,
+    });
+  });
+});
+
 describe('the gate as shipped in this pull request', () => {
-  it('is closed: the notice flag is off and no family has seen a notice', async () => {
+  it('is closed: the master switch is off, so nothing is sent and no ids are reported', () => {
     expect(USAGE_NOTICE_LIVE).toBe(false);
-    const family = await familyUsage(7);
-    expect(family.noticeSeen).toBe(false);
-    expect(usageVisitor(parent, family, { secret: SECRET })).toBeNull();
+    expect(usageVisitor(parent, ON_AND_SEEN, { secret: SECRET })).toBeNull();
+    expect(usageApiFields(parent, ON_AND_SEEN, { secret: SECRET }).usageId).toBeNull();
   });
 });

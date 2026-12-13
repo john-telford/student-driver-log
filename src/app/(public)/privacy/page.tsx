@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — Student Driver Log',
 };
 
-const EFFECTIVE_DATE = 'October 4, 2026';
+const EFFECTIVE_DATE = 'December 13, 2026';
 
 export default function PrivacyPage() {
   return (
@@ -57,6 +57,44 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
+      </section>
+
+      <section id="usage-data" className="space-y-3">
+        <h2 className="font-black uppercase tracking-widest text-primary">Usage data (Pendo)</h2>
+        <p>
+          The website uses <span className="font-bold">Pendo</span> to learn which screens and
+          features get used, so we know what to fix and improve. It runs only on signed-in pages,
+          and only for families that share usage data.
+        </p>
+        <p>
+          <span className="font-bold">What Pendo receives:</span> a coded ID for your account and
+          one for your family (each is a keyed one-way hash, not your account number), whether the
+          account is a parent or a student, that it came from the website, the pages you visit and
+          the buttons and links you use. Like any web service, Pendo also receives your IP address
+          and browser information. It sets its own cookies and local storage on the website (named
+          starting with <span className="font-bold">_pendo</span>).
+        </p>
+        <p>
+          <span className="font-bold">What Pendo never receives:</span> names, email addresses,
+          account numbers, trip dates, minutes, locations, weather, notes, report contents, or
+          anything you type. Text capture and session recording are off.
+        </p>
+        <p>
+          <span className="font-bold">Your choice:</span> usage data is on for the whole family,
+          students included, unless the parent turns it off. A parent sees this when signing up,
+          or once at their next sign-in for accounts made before December 2026, and can turn it off
+          then or anytime in <span className="font-bold">Settings → Usage Data</span>. The setting
+          covers every account in the family. Nothing is sent until the parent has seen that
+          notice, and nothing is sent from a browser that has Global Privacy Control turned on.
+        </p>
+        <p>
+          Pendo stores this data in the United States. If we stop using Pendo, it deletes the data
+          within 30 days of our account closing.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-black uppercase tracking-widest text-primary">The iOS app</h2>
         <p>
           The iOS app contains <span className="font-bold">no analytics and no tracking</span> — no
           Google Analytics and no other analytics, advertising or tracking code.
@@ -69,6 +107,7 @@ export default function PrivacyPage() {
         <ul className="space-y-2">
           <li><span className="font-bold">Vercel</span> — hosting and serving the application.</li>
           <li><span className="font-bold">Turso</span> — the database where your account and driving log data is stored.</li>
+          <li><span className="font-bold">Pendo</span> — website usage data, for families that share it (see Usage data above).</li>
           <li><span className="font-bold">Resend</span> — sends password reset emails on your request. Your email address is transmitted to Resend only when a reset is initiated.</li>
         </ul>
         <p>No data is sold to third parties. Ever.</p>

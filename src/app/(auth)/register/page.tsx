@@ -92,6 +92,32 @@ export default function RegisterPage() {
               )}
             </div>
 
+            {/* Family usage notice (E04-REQ-27): shown before the account
+                exists, with its switch, so the choice is made up front. */}
+            <div className="rounded border border-white/30 bg-white/5 px-3 py-3 space-y-2">
+              <p className="text-[11px] font-bold text-white/80 uppercase tracking-widest">
+                Usage data
+              </p>
+              <p className="text-white/70 text-[11px] leading-relaxed">
+                Usage data is on for your whole family, students included. It
+                tells us which screens and features get used, under a coded ID.
+                It never includes names, emails, trips or anything you type.
+                You can turn it off here or anytime in Settings.{' '}
+                <Link href="/privacy#usage-data" className="text-accent font-bold hover:opacity-80">
+                  Privacy policy
+                </Link>
+              </p>
+              <label className="flex items-center gap-2 text-[11px] font-bold text-white/80 uppercase tracking-widest">
+                <input
+                  type="checkbox"
+                  name="usageData"
+                  defaultChecked
+                  className="h-4 w-4 accent-accent"
+                />
+                Share usage data for my family
+              </label>
+            </div>
+
             {state?.errors?.form && (
               <p className="text-[12px] font-semibold text-accent">{state.errors.form}</p>
             )}

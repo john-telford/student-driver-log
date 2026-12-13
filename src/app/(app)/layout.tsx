@@ -7,7 +7,9 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import AppNav from './app-nav';
 import PendoAgent from './pendo-agent';
-import { PENDO_API_KEY, familyUsage, usageVisitor } from '@/lib/usage';
+import UsageNotice from './usage-notice';
+import { PENDO_API_KEY, usageVisitor } from '@/lib/usage';
+import { familyUsage } from '@/services/usage-data';
 
 export default async function AppLayout({
   children,
@@ -22,10 +24,10 @@ export default async function AppLayout({
   // Pendo sees only hashed ids, role and surface, and only for a family that
   // shares usage and has seen the family notice (src/lib/usage.ts).
   const familyParentId = userType === 'parent' ? Number(id) : parentId;
-  const usage =
-    familyParentId === null
-      ? null
-      : usageVisitor({ id, userType, parentId }, await familyUsage(familyParentId));
+  const family = familyParentId === null ? null : await familyUsage(familyParentId);
+  const usage = family === null ? null : usageVisitor({ id, userType, parentId }, family);
+  // A parent who hasn't seen the family notice gets it once, until they answer.
+  const showUsageNotice = userType === 'parent' && family !== null && !family.noticeSeen;
 
   let students: { id: number; name: string }[] = [];
   if (userType === 'parent') {
@@ -65,6 +67,7 @@ export default async function AppLayout({
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+        {showUsageNotice && <UsageNotice />}
         {children}
       </main>
 

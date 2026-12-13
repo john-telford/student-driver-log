@@ -12,8 +12,10 @@ import { createHmac } from 'node:crypto';
 // (it ships in every page that loads the agent), not a secret.
 export const PENDO_API_KEY = '54d89464-9a11-41cd-86eb-a4ae38efdaa3';
 
-// Off until the family notice and the privacy-policy update ship (epic 4,
-// story 2). Flip it in the same pull request that ships them.
+// The master switch for sending anything to Pendo. Story 2 shipped the family
+// setting, the notice and the privacy policy; John decides after review when
+// to turn this on (and sets USAGE_ID_SECRET in Vercel). Until then nothing is
+// sent and the API reports no usage ids.
 export const USAGE_NOTICE_LIVE = false;
 
 export type UsageRole = 'parent' | 'student';
@@ -26,9 +28,16 @@ export type UsageVisitor = {
 };
 
 export type FamilyUsage = {
-  usageOn: boolean; // the parent's family switch
+  usageOn: boolean; // the parent's family switch (no choice yet counts as on)
   noticeSeen: boolean; // the parent has seen the family notice
 };
+
+// The family's stored choice and notice record (parent row, arch AD-9) as the
+// gate reads them. Read from the database by src/services/usage-data.ts.
+export function familyUsageFrom(row: { usageData: 'on' | 'off' | null; usageNoticeAt: string | null } | undefined): FamilyUsage {
+  if (!row) return { usageOn: false, noticeSeen: false };
+  return { usageOn: row.usageData !== 'off', noticeSeen: row.usageNoticeAt !== null };
+}
 
 // HMAC-SHA256 keyed by USAGE_ID_SECRET, so Pendo can't reverse or join the
 // value to a database id. Returns null when the secret isn't set.
@@ -39,14 +48,6 @@ export function usageHash(
 ): string | null {
   if (!secret) return null;
   return createHmac('sha256', secret).update(`${kind}:${id}`).digest('hex');
-}
-
-// STUB until story 2 adds the family setting and the notice record to the
-// database. John chose "everyone on by default", so usageOn is true, but no
-// parent has seen a notice yet, so nothing is sent.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function familyUsage(parentAccountId: number): Promise<FamilyUsage> {
-  return { usageOn: true, noticeSeen: false };
 }
 
 export function usageVisitor(
@@ -67,4 +68,29 @@ export function usageVisitor(
   if (!id || !familyId) return null;
 
   return { id, familyId, role: account.userType, surface: 'web' };
+}
+
+export type UsageApiFields = {
+  usageId: string | null;
+  usageFamilyId: string | null;
+  usageDataEnabled: boolean;
+};
+
+// The three fields GET /api/v1/me adds (E04-REQ-11). usageDataEnabled is the
+// family's effective setting: on only once the parent has seen the notice and
+// left usage on. The ids are null unless the app may send right now (the
+// master switch is on and USAGE_ID_SECRET is set), so a client starts its SDK
+// only when both ids are present and usageDataEnabled is true.
+export function usageApiFields(
+  account: { id: number | string; userType: string; parentId: number | null },
+  family: FamilyUsage,
+  options: { live?: boolean; secret?: string | undefined } = {},
+): UsageApiFields {
+  const usageDataEnabled = family.usageOn && family.noticeSeen;
+  const visitor = usageVisitor(account, family, options);
+  return {
+    usageId: visitor?.id ?? null,
+    usageFamilyId: visitor?.familyId ?? null,
+    usageDataEnabled,
+  };
 }

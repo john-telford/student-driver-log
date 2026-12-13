@@ -31,6 +31,7 @@ export type SecurityEventName =
   | 'student.added'
   | 'student.not_found'
   | 'student.state_changed'
+  | 'usage_data.changed'
   | 'account.deleted';
 
 export type SecurityEventFields = {

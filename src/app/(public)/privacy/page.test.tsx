@@ -51,4 +51,22 @@ describe('PrivacyPage', () => {
   it('links the support email', () => {
     expect(html).toContain('href="mailto:support@studentdriver.site"');
   });
+
+  // E04-REQ-13: Pendo is named, with what it gets, what it never gets, the
+  // default and the family setting, under a new date. GA stays as it was.
+  it('describes Pendo usage data, the family default and the setting', () => {
+    expect(html).toContain('id="usage-data"');
+    expect(text).toContain('Usage data (Pendo)');
+    expect(text).toContain('a coded ID for your account and');
+    expect(text).toMatch(/never receives:<\/span> names, email addresses,\s+account numbers, trip dates, minutes, locations, weather, notes, report contents, or\s+anything you type\./);
+    expect(text).toMatch(/usage data is on for the whole family,\s+students included, unless the parent turns it off\./);
+    expect(text).toContain('Settings → Usage Data');
+    expect(text).toMatch(/Nothing is sent until the parent has seen that\s+notice/);
+    expect(text).toContain('Effective December 13, 2026');
+  });
+
+  it('keeps the iOS app free of analytics until the iOS story ships', () => {
+    expect(text).toContain('no analytics and no tracking');
+  });
 });
+
