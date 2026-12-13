@@ -6,6 +6,8 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import AppNav from './app-nav';
+import PendoAgent from './pendo-agent';
+import { PENDO_API_KEY, familyUsage, usageVisitor } from '@/lib/usage';
 
 export default async function AppLayout({
   children,
@@ -15,7 +17,15 @@ export default async function AppLayout({
   const session = await auth();
   if (!session?.user) redirect('/login');
 
-  const { id, name, userType } = session.user;
+  const { id, name, userType, parentId } = session.user;
+
+  // Pendo sees only hashed ids, role and surface, and only for a family that
+  // shares usage and has seen the family notice (src/lib/usage.ts).
+  const familyParentId = userType === 'parent' ? Number(id) : parentId;
+  const usage =
+    familyParentId === null
+      ? null
+      : usageVisitor({ id, userType, parentId }, await familyUsage(familyParentId));
 
   let students: { id: number; name: string }[] = [];
   if (userType === 'parent') {
@@ -35,6 +45,7 @@ export default async function AppLayout({
 
   return (
     <div className="min-h-screen flex flex-col">
+      {usage && <PendoAgent apiKey={PENDO_API_KEY} visitor={usage} />}
       <header className="bg-primary border-b-4 border-accent relative">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center gap-4">
           <Link
