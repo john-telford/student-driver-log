@@ -6,7 +6,8 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import AppNav from './app-nav';
-import PendoIdentify from './pendo-identify';
+import PendoAgent from './pendo-agent';
+import { PENDO_API_KEY, familyUsage, usageVisitor } from '@/lib/usage';
 
 export default async function AppLayout({
   children,
@@ -16,14 +17,15 @@ export default async function AppLayout({
   const session = await auth();
   if (!session?.user) redirect('/login');
 
-  const { id, name, email, userType, parentId } = session.user;
+  const { id, name, userType, parentId } = session.user;
 
-  // SQLite's current_timestamp is 'YYYY-MM-DD HH:MM:SS' in UTC; Pendo expects ISO 8601.
-  const [account] = await db
-    .select({ createdAt: users.createdAt })
-    .from(users)
-    .where(eq(users.id, Number(id)));
-  const createdAt = account ? `${account.createdAt.replace(' ', 'T')}Z` : null;
+  // Pendo sees only hashed ids, role and surface, and only for a family that
+  // shares usage and has seen the family notice (src/lib/usage.ts).
+  const familyParentId = userType === 'parent' ? Number(id) : parentId;
+  const usage =
+    familyParentId === null
+      ? null
+      : usageVisitor({ id, userType, parentId }, await familyUsage(familyParentId));
 
   let students: { id: number; name: string }[] = [];
   if (userType === 'parent') {
@@ -43,14 +45,7 @@ export default async function AppLayout({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <PendoIdentify
-        id={id}
-        email={email ?? null}
-        fullName={name ?? null}
-        userType={userType}
-        parentId={parentId}
-        createdAt={createdAt}
-      />
+      {usage && <PendoAgent apiKey={PENDO_API_KEY} visitor={usage} />}
       <header className="bg-primary border-b-4 border-accent relative">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center gap-4">
           <Link

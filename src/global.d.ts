@@ -1,6 +1,5 @@
-// The Pendo install script in src/app/layout.tsx defines `pendo` on window.
-// clearSession isn't stubbed by that script, so it's missing until the agent
-// has loaded (or if the agent is blocked); call it with ?.().
+// window.pendo exists only on pages where the signed-in layout loaded the agent
+// (src/app/(app)/pendo-agent.tsx). Call it with ?. everywhere else.
 
 type PendoMetadataValue = string | number | boolean | null;
 
@@ -13,11 +12,17 @@ type PendoLocationTransform = {
 type PendoOptions = {
   buildId?: string;
   visitor: { id: string } & Record<string, PendoMetadataValue>;
+  account?: { id: string } & Record<string, PendoMetadataValue>;
+  excludeAllText?: boolean;
   location?: { transforms: PendoLocationTransform[] };
 };
 
-declare const pendo: {
-  initialize: (options: PendoOptions) => void;
-  identify: (options: PendoOptions) => void;
-  clearSession?: () => void;
-};
+type PendoStub = { _q: unknown[][]; [method: string]: unknown };
+
+interface Window {
+  pendo?: {
+    initialize: (options: PendoOptions) => void;
+    identify: (options: Omit<PendoOptions, 'buildId' | 'location' | 'excludeAllText'>) => void;
+    clearSession?: () => void;
+  };
+}

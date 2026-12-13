@@ -13,7 +13,7 @@ export default function DeleteAccountForm() {
       action={action}
       // Deleting the account signs out, so end the Pendo session too.
       onSubmit={() => {
-        if (confirmText === 'DELETE') pendo.clearSession?.();
+        if (confirmText === 'DELETE') window.pendo?.clearSession?.();
       }}
       className="space-y-4"
     >
