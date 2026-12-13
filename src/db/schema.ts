@@ -7,11 +7,14 @@ export const weatherConditions = ['clear', 'rain', 'snow', 'fog', 'ice'] as cons
 // Supported state rule sets (src/lib/states/). Kept here, like userTypes, so
 // drizzle-kit can load the schema without the app's path aliases.
 export const stateCodes = ['IL'] as const;
+// A family's usage-data choice, held on the parent's row (arch AD-9).
+export const usageDataChoices = ['on', 'off'] as const;
 
 export type UserType = (typeof userTypes)[number];
 export type LocationType = (typeof locationTypes)[number];
 export type WeatherCondition = (typeof weatherConditions)[number];
 export type StateCode = (typeof stateCodes)[number];
+export type UsageDataChoice = (typeof usageDataChoices)[number];
 
 export const users = sqliteTable('users', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -25,6 +28,13 @@ export const users = sqliteTable('users', {
   // code (the column default backfills existing rows with 'IL'), but only a
   // student's is read; the API reports null for a parent.
   state: text('state', { enum: stateCodes }).notNull().default('IL'),
+  // Parent rows only: the family's usage-data choice. null means the parent
+  // hasn't chosen, which counts as on (John, 2026-12-12: everyone on by
+  // default). Read together with usageNoticeAt (src/lib/usage.ts).
+  usageData: text('usage_data', { enum: usageDataChoices }),
+  // Parent rows only: when the parent saw the family usage notice. Until it is
+  // set, no account in the family sends usage anywhere.
+  usageNoticeAt: text('usage_notice_at'),
   createdAt: text('created_at').notNull().default(sql`(current_timestamp)`),
 });
 

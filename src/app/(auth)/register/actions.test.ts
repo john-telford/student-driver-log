@@ -82,3 +82,29 @@ describe('registerAction password rule', () => {
     warn.mockRestore();
   });
 });
+
+describe('registerAction family usage notice (E04-REQ-27)', () => {
+  async function usageRow(email: string) {
+    const [row] = await db
+      .select({ usageData: users.usageData, usageNoticeAt: users.usageNoticeAt })
+      .from(users)
+      .where(eq(users.email, email));
+    return row;
+  }
+
+  it('records the notice and keeps usage on when the box stays checked', async () => {
+    const f = form('Lee Park', 'lee@example.com', 'gravel-lantern-42');
+    f.set('usageData', 'on');
+    await registerAction(undefined, f);
+    const row = await usageRow('lee@example.com');
+    expect(row.usageData).toBe('on');
+    expect(row.usageNoticeAt).not.toBeNull();
+  });
+
+  it('records the notice and saves off when the parent unchecks the box', async () => {
+    await registerAction(undefined, form('Kim Diaz', 'kim@example.com', 'gravel-lantern-42'));
+    const row = await usageRow('kim@example.com');
+    expect(row.usageData).toBe('off');
+    expect(row.usageNoticeAt).not.toBeNull();
+  });
+});

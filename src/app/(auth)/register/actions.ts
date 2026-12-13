@@ -4,6 +4,7 @@ import { AuthError } from 'next-auth';
 import { signIn } from '@/auth';
 import { actionIp, securityEvent } from '@/lib/security-event';
 import { registerParent } from '@/services/accounts';
+import { setFamilyUsage } from '@/services/usage-data';
 import { ValidationError } from '@/services/errors';
 
 export type RegisterState = { errors: Record<string, string> } | undefined;
@@ -15,9 +16,15 @@ export async function registerAction(
   const name = formData.get('name');
   const email = formData.get('email');
   const password = formData.get('password') ?? '';
+  // The family usage notice sits on the form with its switch, checked by
+  // default (E04-REQ-27). An unchecked box sends nothing, so absent means off.
+  const usageOn = formData.get('usageData') === 'on';
 
   try {
-    await registerParent({ name, email, password });
+    const created = await registerParent({ name, email, password });
+    // The parent has just seen the notice on this form: record it with their
+    // choice, so the family's setting is known from the start.
+    await setFamilyUsage(created.id, { enabled: usageOn, noticeSeen: true });
   } catch (err) {
     if (err instanceof ValidationError) {
       if (err.fields?.email === 'An account with that email already exists.') {
