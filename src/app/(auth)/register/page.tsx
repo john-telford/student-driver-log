@@ -111,7 +111,8 @@ export default function RegisterPage() {
                 <input
                   type="checkbox"
                   name="usageData"
-                  defaultChecked
+                  // After a failed submit, the parent's own choice (see RegisterState).
+                  defaultChecked={state?.usageOn ?? true}
                   className="h-4 w-4 accent-accent"
                 />
                 Share usage data for my family

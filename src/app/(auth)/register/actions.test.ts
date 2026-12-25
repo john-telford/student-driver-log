@@ -39,25 +39,25 @@ async function userExists(email: string) {
 describe('registerAction password rule', () => {
   it('rejects a common password and creates no account', async () => {
     const res = await registerAction(undefined, form('Pat Lee', 'pat@example.com', 'Football'));
-    expect(res).toEqual({ errors: { password: 'That password is too common. Choose something harder to guess.' } });
+    expect(res).toEqual({ errors: { password: 'That password is too common. Choose something harder to guess.' }, usageOn: false });
     expect(await userExists('pat@example.com')).toBe(false);
     expect(signIn).not.toHaveBeenCalled();
   });
 
   it("rejects a password containing the user's name", async () => {
     const res = await registerAction(undefined, form('Pat Morgan', 'pat@example.com', 'morgan-river-9'));
-    expect(res).toEqual({ errors: { password: "Password can't contain your name or email address." } });
+    expect(res).toEqual({ errors: { password: "Password can't contain your name or email address." }, usageOn: false });
     expect(await userExists('pat@example.com')).toBe(false);
   });
 
   it("rejects a password containing the email's local part", async () => {
     const res = await registerAction(undefined, form('Pat Lee', 'driverdad@example.com', 'x-DriverDad-1'));
-    expect(res).toEqual({ errors: { password: "Password can't contain your name or email address." } });
+    expect(res).toEqual({ errors: { password: "Password can't contain your name or email address." }, usageOn: false });
   });
 
   it('still enforces the 8-character minimum', async () => {
     const res = await registerAction(undefined, form('Pat Lee', 'pat@example.com', 'k7#vQ2m'));
-    expect(res).toEqual({ errors: { password: 'Password must be at least 8 characters.' } });
+    expect(res).toEqual({ errors: { password: 'Password must be at least 8 characters.' }, usageOn: false });
   });
 
   it('creates the account and signs in with an acceptable password', async () => {
@@ -106,5 +106,13 @@ describe('registerAction family usage notice (E04-REQ-27)', () => {
     const row = await usageRow('kim@example.com');
     expect(row.usageData).toBe('off');
     expect(row.usageNoticeAt).not.toBeNull();
+  });
+
+  it('hands the choice back with an error, so the form keeps it', async () => {
+    const off = await registerAction(undefined, form('Ana Cole', 'ana@example.com', 'Football'));
+    expect(off).toMatchObject({ usageOn: false });
+    const f = form('Ana Cole', 'ana@example.com', 'Football');
+    f.set('usageData', 'on');
+    expect(await registerAction(undefined, f)).toMatchObject({ usageOn: true });
   });
 });

@@ -7,7 +7,9 @@ import { registerParent } from '@/services/accounts';
 import { setFamilyUsage } from '@/services/usage-data';
 import { ValidationError } from '@/services/errors';
 
-export type RegisterState = { errors: Record<string, string> } | undefined;
+// `usageOn` hands the family usage choice back with the errors: React resets the
+// form after every submit, and a parent who opted out must stay opted out.
+export type RegisterState = { errors: Record<string, string>; usageOn: boolean } | undefined;
 
 export async function registerAction(
   _prev: RegisterState,
@@ -30,7 +32,7 @@ export async function registerAction(
       if (err.fields?.email === 'An account with that email already exists.') {
         securityEvent('register', { surface: 'web', ip: await actionIp(), email, outcome: 'duplicate_email' });
       }
-      return { errors: err.fields ?? { form: err.message } };
+      return { errors: err.fields ?? { form: err.message }, usageOn };
     }
     throw err;
   }
@@ -44,7 +46,7 @@ export async function registerAction(
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      return { errors: { form: 'Account created but sign-in failed. Please log in.' } };
+      return { errors: { form: 'Account created but sign-in failed. Please log in.' }, usageOn };
     }
     throw error;
   }

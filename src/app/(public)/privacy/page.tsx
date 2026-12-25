@@ -82,7 +82,7 @@ export default function PrivacyPage() {
         <p>
           <span className="font-bold">Your choice:</span> usage data is on for the whole family,
           students included, unless the parent turns it off. A parent sees this when signing up,
-          or once at their next sign-in for accounts made before December 2026, and can turn it off
+          or once at their next sign-in if they haven&apos;t seen it yet, and can turn it off
           then or anytime in <span className="font-bold">Settings → Usage Data</span>. The setting
           covers every account in the family. Nothing is sent until the parent has seen that
           notice, and nothing is sent from a browser that has Global Privacy Control turned on.
