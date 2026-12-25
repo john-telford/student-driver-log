@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { logoutAction } from './dashboard/actions';
+import SignOutForm from './sign-out-form';
 import StudentSelector from './student-selector';
 
 type Student = { id: number; name: string };
@@ -45,11 +45,11 @@ export default function AppNav({
         {userType === 'student' && (
           <span className="text-white/70 text-xs uppercase tracking-wide">{userName}</span>
         )}
-        <form action={logoutAction}>
+        <SignOutForm>
           <button type="submit" className="text-[10px] font-bold text-accent uppercase tracking-widest hover:opacity-80">
             Sign Out
           </button>
-        </form>
+        </SignOutForm>
       </div>
 
       {/* Mobile — native details/summary, no JS toggle needed */}
@@ -95,11 +95,11 @@ export default function AppNav({
             {userType === 'student' && (
               <span className="text-white/70 text-xs uppercase tracking-wide">{userName}</span>
             )}
-            <form action={logoutAction}>
+            <SignOutForm>
               <button type="submit" className="text-xs font-bold text-accent uppercase tracking-widest">
                 Sign Out
               </button>
-            </form>
+            </SignOutForm>
           </div>
         </div>
       </details>
