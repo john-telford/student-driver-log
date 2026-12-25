@@ -6,6 +6,10 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import AppNav from './app-nav';
+import PendoAgent from './pendo-agent';
+import UsageNotice from './usage-notice';
+import { PENDO_API_KEY, usageVisitor } from '@/lib/usage';
+import { familyUsage } from '@/services/usage-data';
 
 export default async function AppLayout({
   children,
@@ -15,7 +19,15 @@ export default async function AppLayout({
   const session = await auth();
   if (!session?.user) redirect('/login');
 
-  const { id, name, userType } = session.user;
+  const { id, name, userType, parentId } = session.user;
+
+  // Pendo sees only hashed ids, role and surface, and only for a family that
+  // shares usage and has seen the family notice (src/lib/usage.ts).
+  const familyParentId = userType === 'parent' ? Number(id) : parentId;
+  const family = familyParentId === null ? null : await familyUsage(familyParentId);
+  const usage = family === null ? null : usageVisitor({ id, userType, parentId }, family);
+  // A parent who hasn't seen the family notice gets it once, until they answer.
+  const showUsageNotice = userType === 'parent' && family !== null && !family.noticeSeen;
 
   let students: { id: number; name: string }[] = [];
   if (userType === 'parent') {
@@ -35,6 +47,7 @@ export default async function AppLayout({
 
   return (
     <div className="min-h-screen flex flex-col">
+      {usage && <PendoAgent apiKey={PENDO_API_KEY} visitor={usage} />}
       <header className="bg-primary border-b-4 border-accent relative">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center gap-4">
           <Link
@@ -54,6 +67,7 @@ export default async function AppLayout({
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+        {showUsageNotice && <UsageNotice />}
         {children}
       </main>
 

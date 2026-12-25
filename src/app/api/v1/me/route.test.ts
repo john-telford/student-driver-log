@@ -10,6 +10,9 @@ const selectMock = vi.fn<(columns: Record<string, unknown>) => unknown>(() => ({
 vi.mock('@/db', () => ({ db: { select: (cols: Record<string, unknown>) => selectMock(cols) } }));
 // The token's account-exists check (lib/api-auth) has its own tests.
 vi.mock('@/services/auth', () => ({ currentPasswordStamp: vi.fn() }));
+// The family usage setting has its own tests (services/usage-data).
+const familyUsageMock = vi.hoisted(() => vi.fn());
+vi.mock('@/services/usage-data', () => ({ familyUsage: familyUsageMock }));
 
 import { issueApiToken } from '@/lib/api-auth';
 import { currentPasswordStamp } from '@/services/auth';
@@ -26,7 +29,11 @@ beforeAll(() => {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(currentPasswordStamp).mockResolvedValue('stamp');
+  familyUsageMock.mockResolvedValue({ usageOn: true, noticeSeen: false });
 });
+
+// A family whose parent hasn't seen the notice: nothing shared, no ids.
+const NO_USAGE = { usageId: null, usageFamilyId: null, usageDataEnabled: false };
 
 function get(token?: string, origin?: string): Request {
   const headers: Record<string, string> = {};
@@ -46,7 +53,7 @@ describe('GET /api/v1/me', () => {
 
     const res = await GET(get(token, ALLOWED));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual(student);
+    expect(await res.json()).toEqual({ ...student, ...NO_USAGE });
     expect(res.headers.get('cache-control')).toBe('no-store');
     expect(res.headers.get('access-control-allow-origin')).toBe(ALLOWED);
   });
@@ -58,7 +65,7 @@ describe('GET /api/v1/me', () => {
     const res = await GET(get(token));
     expect(res.status).toBe(200);
     // A parent has no state of its own: the API reports null (AD-1).
-    expect(await res.json()).toEqual({ ...parent, state: null });
+    expect(await res.json()).toEqual({ ...parent, state: null, ...NO_USAGE });
   });
 
   it("includes a student's state", async () => {
@@ -69,7 +76,7 @@ describe('GET /api/v1/me', () => {
     expect(body.state).toBe('IL');
   });
 
-  it('returns exactly { id, name, email, userType, state } and selects explicit columns only', async () => {
+  it('returns exactly the identity and usage fields and selects explicit columns only', async () => {
     // Even if the DB layer over-returned, the handler must not add columns; and
     // the query itself must never ask for passwordHash.
     limitMock.mockResolvedValue([student]);
@@ -77,7 +84,16 @@ describe('GET /api/v1/me', () => {
 
     const res = await GET(get(token));
     const body = await res.json();
-    expect(Object.keys(body).sort()).toEqual(['email', 'id', 'name', 'state', 'userType']);
+    expect(Object.keys(body).sort()).toEqual([
+      'email',
+      'id',
+      'name',
+      'state',
+      'usageDataEnabled',
+      'usageFamilyId',
+      'usageId',
+      'userType',
+    ]);
     expect(Object.keys(selectMock.mock.calls[0][0]).sort()).toEqual([
       'email',
       'id',
@@ -85,6 +101,29 @@ describe('GET /api/v1/me', () => {
       'state',
       'userType',
     ]);
+  });
+
+  it("reads the family's setting from the parent for a student (E04-REQ-11)", async () => {
+    familyUsageMock.mockResolvedValue({ usageOn: true, noticeSeen: true });
+    limitMock.mockResolvedValue([student]);
+    const token = await issueApiToken({ id: 42, userType: 'student', parentId: 7 });
+
+    const body = await (await GET(get(token))).json();
+    expect(familyUsageMock).toHaveBeenCalledWith(7);
+    expect(body.usageDataEnabled).toBe(true);
+    // The master switch is off in this pull request, so no ids are reported.
+    expect(body.usageId).toBeNull();
+    expect(body.usageFamilyId).toBeNull();
+  });
+
+  it('keeps every existing field unchanged (INV-3)', async () => {
+    familyUsageMock.mockResolvedValue({ usageOn: false, noticeSeen: true });
+    limitMock.mockResolvedValue([student]);
+    const token = await issueApiToken({ id: 42, userType: 'student', parentId: 7 });
+
+    const body = await (await GET(get(token))).json();
+    expect(body).toMatchObject(student);
+    expect(body.usageDataEnabled).toBe(false);
   });
 
   it('returns 401 with no Authorization header', async () => {
